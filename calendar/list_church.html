@@ -336,9 +336,24 @@
   }
 
   function formatTime(t) {
-    if (!t) return '';
-    const digits = t.toString().padStart(4, '0');
-    return `${digits.slice(0, 2)}:${digits.slice(2)}`;
+    if (t === null || t === undefined || t === '') return '';
+    const s = t.toString().trim();
+    // 處理試算表時間被轉成 Date 字串（如 "Sat Dec 30 1899 1300:00 GMT+0800..." 或 "13:00:00 GMT"）
+    const gmtMatch = s.match(/1899\s+(\d{1,2}):?(\d{2})/);
+    if (gmtMatch) {
+      return `${gmtMatch[1].padStart(2, '0')}:${gmtMatch[2]}`;
+    }
+    // 處理 HH:MM 或 HH:MM:SS
+    const colonMatch = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+    if (colonMatch) {
+      return `${colonMatch[1].padStart(2, '0')}:${colonMatch[2]}`;
+    }
+    // 處理純數字（如 830, 1930）
+    if (/^\d{3,4}$/.test(s)) {
+      const digits = s.padStart(4, '0');
+      return `${digits.slice(0, 2)}:${digits.slice(2)}`;
+    }
+    return s;
   }
 
   const FALLBACK_EVENTS = [
@@ -389,14 +404,18 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  const WD_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
+
   function cardsHtml(events) {
     return events.map(ev => {
       const [y, m, d] = ev.date.split('/');
       const color = ev.type ? (TYPE_COLORS[ev.type] || { bg: '#E8EAF6', fg: '#0D184E' }) : null;
-      const weekdayStyle = getWeekdayStyle(ev.weekday);
+      const computedWd = (ev.weekday || '').toString().replace(/^週/, '').trim()
+        || WD_NAMES[new Date(+y, +m - 1, +d).getDay()] || '';
+      const weekdayStyle = getWeekdayStyle(computedWd);
 
       const metaItems = [];
-      if (ev.weekday) metaItems.push(`<span class="tag-weekday" style="${weekdayStyle}">週${escapeHtml(ev.weekday)}</span>`);
+      if (computedWd) metaItems.push(`<span class="tag-weekday" style="${weekdayStyle}">週${escapeHtml(computedWd)}</span>`);
       if (ev.type) metaItems.push(`<span class="tag-type" style="background:${color.bg};color:${color.fg}">${escapeHtml(ev.type)}</span>`);
       if (ev.location) metaItems.push(`<span class="meta-info">📍 ${escapeHtml(ev.location)}</span>`);
       if (ev.time) metaItems.push(`<span class="meta-info">⏰ ${escapeHtml(formatTime(ev.time))}</span>`);
@@ -475,7 +494,11 @@
       const sunday = addDays(weekStart, 6);
       monthAnchor = new Date(sunday.getFullYear(), sunday.getMonth(), 1);
     } else {
-      weekStart = getMonday(monthAnchor);
+      const today = new Date();
+      const isCurrentMonth =
+        monthAnchor.getFullYear() === today.getFullYear() &&
+        monthAnchor.getMonth() === today.getMonth();
+      weekStart = getMonday(isCurrentMonth ? today : monthAnchor);
     }
     isWeekMode = !switchingToMonth;
     render();
@@ -567,11 +590,9 @@
 
   function init(events) {
     allEvents = events;
-    if (events.length) {
-      const firstDate = new Date(events[0].date.replace(/\//g, '-'));
-      weekStart = getMonday(firstDate);
-      monthAnchor = new Date(firstDate.getFullYear(), firstDate.getMonth(), 1);
-    }
+    const today = new Date();
+    weekStart = getMonday(today);
+    monthAnchor = new Date(today.getFullYear(), today.getMonth(), 1);
     render();
   }
 
