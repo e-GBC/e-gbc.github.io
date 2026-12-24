@@ -858,7 +858,15 @@ window.addEventListener('hashchange', handleHash);
 handleHash();
 
 if ('serviceWorker' in navigator) {
+  let refreshed = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!refreshed) {
+      refreshed = true;
+      location.reload();
+    }
+  });
   navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
+    reg.update();
     const badge = document.getElementById('offlineBadge');
     const markReady = () => badge && badge.classList.add('ready');
     if (reg.active) markReady();
