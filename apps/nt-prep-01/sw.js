@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nt-prep-01-v1';
+const CACHE_NAME = 'nt-prep-01-v2';
 const ASSETS = [
   './',
   './index.html',

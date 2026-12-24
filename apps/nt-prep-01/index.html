@@ -13,7 +13,7 @@
 <header class="site-header">
   <div class="nav-top">
     <a class="home-btn" href="#home" data-view="home">← 首頁</a>
-    <nav class="nav-tabs"><a class="nav-tab" href="#handbook" data-view="handbook">備課手冊</a><a class="nav-tab" href="#summary" data-view="summary">段落摘要與地圖</a><a class="nav-tab" href="#lesson1" data-view="lesson1">第一課全文</a><a class="nav-tab" href="#lesson2" data-view="lesson2">第二課全文</a></nav>
+    <nav class="nav-tabs"><a class="nav-tab deck-tab" href="#script1" data-view="script1">第一課講稿</a><a class="nav-tab deck-tab" href="#script2" data-view="script2">第二課講稿</a><a class="nav-tab" href="#handbook" data-view="handbook">備課手冊</a><a class="nav-tab" href="#summary" data-view="summary">段落摘要</a><a class="nav-tab" href="#lesson1" data-view="lesson1">第一課全文</a><a class="nav-tab" href="#lesson2" data-view="lesson2">第二課全文</a></nav>
     <span id="offlineBadge" class="offline-badge">✓ 可離線閱讀</span>
   </div>
   <div id="tocBar" class="toc-bar">
@@ -26,9 +26,13 @@
 <section id="view-home" class="view-panel active">
   <h1>《21世紀基督教新約導論》第一、二課備課資料</h1>
   <p>作者：德席爾瓦（David A. deSilva）／譯者：紀榮智、李望遠（校園書房）<br>
-  課程範圍：第一課（P.1–35）、第二課（P.36–80，不含希羅宗教）。<br>
-  本頁為<strong>單頁離線版</strong>：在 iPad 連網打開一次並看到右上角「✓ 可離線閱讀」後，斷網也能自由切換所有文件、小標題與地圖。</p>
-  <h2>課程文件</h2>
+  課程範圍：第一課（P.1–35）、第二課（P.36–80，不含希羅宗教）。本頁為<strong>單頁離線版</strong>，在 iPad 連網開一次並看到右上角「✓ 可離線閱讀」後，斷網也能切換全部講稿、文件與地圖。</p>
+  <h2>講稿簡報（上圖下稿・左右切頁）</h2>
+  <div class="card-grid">
+    <a class="home-card featured" href="#script1" data-view="script1"><h3>▶ 第一課講稿簡報（8 頁｜20 分鐘）</h3><p>上方 16:9 簡報圖片概要＋下方講綱重點與口語講稿，支援左右切頁</p></a>
+<a class="home-card featured" href="#script2" data-view="script2"><h3>▶ 第二課講稿簡報（11 頁｜20 分鐘）</h3><p>含羅馬權力金字塔、6 張遊戲角色卡牌與地圖，支援左右切頁</p></a>
+  </div>
+  <h2>備課與參考文件</h2>
   <div class="card-grid">
     <a class="home-card" href="#handbook" data-view="handbook"><h3>第一、二課 20 分鐘備課手冊</h3><p>兩課時間控管講綱、文化類比與 6 張猶太族群遊戲角色卡牌</p></a>
 <a class="home-card" href="#summary" data-view="summary"><h3>兩課段落摘要與地圖彙整</h3><p>第一課（P.1–35）與第二課（P.36–80）重點摘要與 3 張轉正地圖</p></a>
@@ -40,6 +44,72 @@
     <a class="home-card" href="maps/map-2-1.png" target="_blank"><h3>地圖 2.1 以色列地的希臘城邦（第一課 P.19）</h3><p>點擊檢視高解析轉正圖檔（支援離線快取）</p></a>
 <a class="home-card" href="maps/map-2-2.png" target="_blank"><h3>地圖 2.2 羅馬帝國和地中海世界（第二課 P.37）</h3><p>點擊檢視高解析轉正圖檔（支援離線快取）</p></a>
 <a class="home-card" href="maps/map-2-3.png" target="_blank"><h3>地圖 2.3 羅馬和希律統治的巴勒斯坦（第二課 P.46）</h3><p>點擊檢視高解析轉正圖檔（支援離線快取）</p></a>
+  </div>
+</section>
+
+<section id="view-script1" class="view-panel">
+  <div class="deck-shell" data-deck="script1">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <h1 style="border:none;padding:0;margin:0;font-size:1.35rem;">第一課講稿簡報（P.1–35｜20 分鐘）</h1>
+      <span style="font-size:12px;color:#6b7280;">支援左右按鈕、鍵盤 ← → 或 iPad 左右滑動切頁</span>
+    </div>
+    <div id="script1-stage" class="slide-stage"></div>
+    <div class="deck-controls">
+      <button type="button" class="deck-btn" id="script1-prev">← 上一頁</button>
+      <div class="deck-meta">
+        <strong id="script1-counter">第 1 / 1 頁</strong>
+        <span class="deck-pill" id="script1-time"></span>
+        <span class="deck-pill" style="background:#f3f4f6;color:#374151;" id="script1-pages"></span>
+      </div>
+      <button type="button" class="deck-btn" id="script1-next">下一頁 →</button>
+    </div>
+    <div class="notes-panel">
+      <div class="notes-block">
+        <div class="notes-label">📌 本頁講綱重點</div>
+        <ul id="script1-outline" style="margin:0;"></ul>
+      </div>
+      <div class="notes-block script-box">
+        <div class="notes-label">🎤 口語參考講稿（可依您的風格微調追加）</div>
+        <div id="script1-script" class="script-text"></div>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <a class="home-btn" href="#home" data-view="home">← 返回首頁</a>
+      <a class="back-top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到頂部 ↑</a>
+    </div>
+  </div>
+</section>
+
+<section id="view-script2" class="view-panel">
+  <div class="deck-shell" data-deck="script2">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <h1 style="border:none;padding:0;margin:0;font-size:1.35rem;">第二課講稿簡報（P.36–80｜20 分鐘）</h1>
+      <span style="font-size:12px;color:#6b7280;">支援左右按鈕、鍵盤 ← → 或 iPad 左右滑動切頁</span>
+    </div>
+    <div id="script2-stage" class="slide-stage"></div>
+    <div class="deck-controls">
+      <button type="button" class="deck-btn" id="script2-prev">← 上一頁</button>
+      <div class="deck-meta">
+        <strong id="script2-counter">第 1 / 1 頁</strong>
+        <span class="deck-pill" id="script2-time"></span>
+        <span class="deck-pill" style="background:#f3f4f6;color:#374151;" id="script2-pages"></span>
+      </div>
+      <button type="button" class="deck-btn" id="script2-next">下一頁 →</button>
+    </div>
+    <div class="notes-panel">
+      <div class="notes-block">
+        <div class="notes-label">📌 本頁講綱重點</div>
+        <ul id="script2-outline" style="margin:0;"></ul>
+      </div>
+      <div class="notes-block script-box">
+        <div class="notes-label">🎤 口語參考講稿（可依您的風格微調追加）</div>
+        <div id="script2-script" class="script-text"></div>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <a class="home-btn" href="#home" data-view="home">← 返回首頁</a>
+      <a class="back-top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到頂部 ↑</a>
+    </div>
   </div>
 </section>
 
@@ -607,9 +677,51 @@
 
 <script>
 const TOC_MAP = {"handbook":[{"level":2,"id":"handbook-sec-1","title":"零、兩堂開場課的總定調策略"},{"level":3,"id":"handbook-sec-2","title":"1. 承先啟後的主線"},{"level":3,"id":"handbook-sec-3","title":"2. 兼顧「初信者」與「資深主日學學員」的原則"},{"level":2,"id":"handbook-sec-4","title":"第一課講師講綱（20 分鐘）：從「教牧回應」到「彌賽亞的枷鎖」"},{"level":3,"id":"handbook-sec-5","title":"【第 1 段｜0–5 分鐘】作者寫書的目的 → 新約成書的目的與過程（P.1–11）"},{"level":3,"id":"handbook-sec-6","title":"【第 2 段｜5–13 分鐘】兩約之間的以色列歷史 → 以色列人的渴望是什麼？（P.13–28）"},{"level":3,"id":"handbook-sec-7","title":"【第 3 段｜13–20 分鐘】在困境中，對彌賽亞的想像成為救贖，也成為未來的攔阻與枷鎖（P.25–26、P.31–35）"},{"level":2,"id":"handbook-sec-8","title":"第二課講師講綱（20 分鐘）：羅馬霸權下的眾生相與文化骨氣"},{"level":3,"id":"handbook-sec-9","title":"【第 1 段｜0–5 分鐘】超級王權的最終衝擊：由上而下的政治階級（P.36–56）"},{"level":3,"id":"handbook-sec-10","title":"【第 2 段｜5–12 分鐘】遊戲風格角色卡牌：認識第一世紀的各種「人」（P.69–80）"},{"level":3,"id":"handbook-sec-11","title":"【第 3 段｜12–17 分鐘】壓迫下的文化堅守與驕傲：像看上一代人（P.56–69）"},{"level":3,"id":"handbook-sec-12","title":"【第 4 段｜17–20 分鐘】總結定調：為什麼我們要懂文化、環境與政治？"},{"level":2,"id":"handbook-sec-13","title":"附錄：第二課「猶太族群遊戲角色卡牌」投影片精簡文案"},{"level":3,"id":"handbook-sec-14","title":"卡牌 1：法利賽人（＋文士）"},{"level":3,"id":"handbook-sec-15","title":"卡牌 2：撒都該人"},{"level":3,"id":"handbook-sec-16","title":"卡牌 3：愛色尼派／昆蘭群體"},{"level":3,"id":"handbook-sec-17","title":"卡牌 4：奮銳黨（＋匕首黨）"},{"level":3,"id":"handbook-sec-18","title":"卡牌 5：撒馬利亞人"},{"level":3,"id":"handbook-sec-19","title":"特別卡：施洗約翰"}],"summary":[{"level":2,"id":"summary-sec-1","title":"第一課段落摘要（P.1–35）"},{"level":3,"id":"summary-sec-2","title":"一、第一章：新約乃是教牧回應（P.1–11）"},{"level":3,"id":"summary-sec-3","title":"二、第二章前半：早期基督教背景——兩約中間的重要發展（P.13–35）"},{"level":2,"id":"summary-sec-4","title":"第二課段落摘要（P.36–80）"},{"level":3,"id":"summary-sec-5","title":"一、福音書和當時讀者世界中的關鍵人物與事件（P.36–59）"},{"level":3,"id":"summary-sec-6","title":"二、妥拉、聖殿和傳統：猶太人的共同關注點（P.59–69）"},{"level":3,"id":"summary-sec-7","title":"三、猶太教中的多樣性（P.69–80）"},{"level":2,"id":"summary-sec-8","title":"地圖轉正圖檔與原書圖名對照"},{"level":3,"id":"summary-sec-9","title":"1. 地圖 2.1　以色列地的希臘城邦（第一課，P.19）"},{"level":3,"id":"summary-sec-10","title":"2. 地圖 2.2　羅馬帝國和地中海世界（第二課，P.37）"},{"level":3,"id":"summary-sec-11","title":"3. 地圖 2.3　羅馬和希律統治的巴勒斯坦（第二課，P.46）"}],"lesson1":[{"level":2,"id":"lesson1-sec-1","title":"第一章　新約乃是教牧回應（P.1–11）"},{"level":3,"id":"lesson1-sec-2","title":"導言（P.1）"},{"level":3,"id":"lesson1-sec-3","title":"第一世紀教會的問題（P.2–5）"},{"level":3,"id":"lesson1-sec-4","title":"「新」約的形成（P.5–11）"},{"level":2,"id":"lesson1-sec-6","title":"第二章　早期基督教背景：重要的里程碑（前半：P.13–35）"},{"level":3,"id":"lesson1-sec-7","title":"導言（P.13）"},{"level":3,"id":"lesson1-sec-8","title":"序：兩約中間的重要發展（P.14–35）"},{"level":4,"id":"lesson1-sec-9","title":"以色列：從獨立的王國變成邊緣的附庸國（P.15–16）"},{"level":4,"id":"lesson1-sec-10","title":"希臘化的挑戰，以及變成「像列國一樣」的策略（P.16–24）"},{"level":4,"id":"lesson1-sec-12","title":"以色列的救主：政治獨立和以色列的盼望（P.24–28）"},{"level":4,"id":"lesson1-sec-14","title":"藉著效忠神而復興以色列（P.28–31）"},{"level":4,"id":"lesson1-sec-15","title":"嚴守妥拉作為經歷神祝福的策略（P.31）"},{"level":4,"id":"lesson1-sec-16","title":"羅馬君臨，帶進同化的新刺激（P.31–32）"},{"level":4,"id":"lesson1-sec-17","title":"新的政治彌賽亞主義（P.32–34）"},{"level":4,"id":"lesson1-sec-18","title":"持續忠於妥拉（P.34–35）"},{"level":4,"id":"lesson1-sec-19","title":"小結（P.35）"}],"lesson2":[{"level":2,"id":"lesson2-sec-1","title":"福音書和當時讀者世界中的關鍵人物與事件（P.36–59）"},{"level":3,"id":"lesson2-sec-2","title":"羅馬帝國及羅馬皇帝（P.36–45）"},{"level":3,"id":"lesson2-sec-3","title":"羅馬統治下的猶太地：希律家族（P.45–51）"},{"level":3,"id":"lesson2-sec-6","title":"大祭司的職事及其任職者（P.51–52）"},{"level":3,"id":"lesson2-sec-7","title":"羅馬的巡撫（P.53–56）"},{"level":3,"id":"lesson2-sec-9","title":"猶太人叛亂及其結果：沒有聖殿的猶太教（P.56–59）"},{"level":2,"id":"lesson2-sec-10","title":"妥拉、聖殿和傳統：猶太人的共同關注點（P.59–69）"},{"level":3,"id":"lesson2-sec-11","title":"妥拉之道：獨一聖潔的子民事奉獨一聖潔的神（P.59–60）"},{"level":3,"id":"lesson2-sec-12","title":"聖殿和獻祭（P.60–62）"},{"level":3,"id":"lesson2-sec-13","title":"猶太人年曆：生活的韻律（P.62–66）"},{"level":3,"id":"lesson2-sec-14","title":"猶太人的會堂（P.66–68）"},{"level":3,"id":"lesson2-sec-15","title":"個人祈禱（P.68–69）"},{"level":2,"id":"lesson2-sec-16","title":"猶太教中的多樣性（P.69–80）"},{"level":3,"id":"lesson2-sec-17","title":"法利賽人（P.69–71）"},{"level":3,"id":"lesson2-sec-18","title":"撒都該人（P.71–72）"},{"level":3,"id":"lesson2-sec-19","title":"愛色尼派、昆蘭和死海古卷（P.72–77）"},{"level":3,"id":"lesson2-sec-20","title":"撒馬利亞人（P.78–79）"},{"level":3,"id":"lesson2-sec-21","title":"其他的猶太人運動（P.79–80）"}]};
-const VALID_VIEWS = ['home', 'handbook', 'summary', 'lesson1', 'lesson2'];
+const DECKS = {
+  script1: [{"num":1,"title":"封面與課程定調","time":"0–1 分","pages":"序言、P.1、P.13","slideHtml":"\n      <div class=\"sl-cover\">\n        <div class=\"sl-kicker\">21世紀基督教新約導論｜第一課（P.1–35）</div>\n        <div class=\"sl-big-title\">從「教牧回應」到「彌賽亞的枷鎖」</div>\n        <div class=\"sl-sub\">作者：德席爾瓦（David A. deSilva）｜20 分鐘開場定調</div>\n        <div class=\"sl-pill-row\">\n          <span>① 作者寫書的目的</span>\n          <span>② 兩約之間的渴望</span>\n          <span>③ 救贖如何變成枷鎖</span>\n        </div>\n      </div>\n    ","outline":["銜接上一季「舊約歷史」：從亞伯拉罕進迦南、立國、分裂、被擄到歸回，今天正式走進新約世界。","介紹本書作者德席爾瓦（神學院教授＋牧師）的企圖：打破「靈修讀經」與「學術解經」的對立。","本季讀經的核心提問：先問「作者當年想解決什麼問題？神如何使用作者的意圖來牧養教會？」"],"script":"弟兄姊妹平安！上一季我們一起走過了以色列的舊約歷史——從亞伯拉罕進迦南、立國、鼎盛、分裂，到亡國被擄與歸回。從今天開始，我們要進入《21世紀基督教新約導論》這本書。\n\n我負責前兩堂短短 20 分鐘的開場課，目標不是把 80 頁的歷史全塞進大家腦袋裡，而是幫整季課程「定調」。作者德席爾瓦本身是神學院教授、也是按立牧師，他寫這本書最核心的目的，就是打破教會裡常見的對立——好像「靈修讀經」就不管歷史背景，而「學術研究」就沒有屬靈感動。他提醒我們：讀新約之前，要先學會問一個問題——「作者當年到底想解決什麼問題？神又如何使用作者真實的處境與意圖，向教會說話？」"},{"num":2,"title":"新約乃是教牧回應","time":"1–3 分","pages":"P.1–5","slideHtml":"\n      <div class=\"sl-std\">\n        <div class=\"sl-head\">第一章：新約不是「說明書」，而是「教牧回應」</div>\n        <div class=\"sl-cols-3\">\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">① 教會內部怎麼活？</div>\n            <p>耶穌是誰？十字架的醜聞怎麼理解？如何敬拜、分辨假教師？</p>\n          </div>\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">② 如何面對猶太傳統？</div>\n            <p>妥拉還有用嗎？外邦人要先變猶太人嗎？為何同胞拒絕耶穌？</p>\n          </div>\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">③ 如何面對羅馬社會？</div>\n            <p>不拜偶像被排斥怎麼辦？何時該與人和睦、何時會變妥協叛教？</p>\n          </div>\n        </div>\n        <div class=\"sl-foot-bar\">關鍵洞見：連「四福音」都不只是耶穌生平傳記，而是回應初代教會牧養需要的文本（P.5）</div>\n      </div>\n    ","outline":["初代教會沒有現成的《新約聖經手冊》，他們只有舊約聖經，加上使徒（保羅、彼得、雅各、約翰）活生生的口傳見證（P.2）。","若不是初代教會面臨真實的危機與衝突，新約文本最初根本不會被寫下來（P.1）。","三大牧養難題：內部身分與生活、與猶太教／舊約的關係、與希羅外邦社會的衝突（P.2–4）。","連福音書都是「教牧回應」：將耶穌的傳統應用在教會當下的問題上（P.5）。"],"script":"我們現在人手一本新約聖經，常覺得聖經好像是一本從天而降的「系統神學說明書」。但作者一開頭就點破：第一世紀的基督徒根本沒有這本手冊！他們手裡只有舊約，加上保羅、彼得、約翰等使徒的口頭教導。\n\n那新約是怎麼寫出來的？書裡說得非常直白：如果沒有初代教會面對的各種危機，這些書卷最初根本不會被寫下來。當時的信徒每天都在面對三大難題：教會裡面怎麼活、怎麼處理跟猶太舊約的關係、以及不拜偶像被羅馬鄰居排斥怎麼辦？每一卷新約——不只是書信，甚至連四卷福音書——都不是單純寫「耶穌生平傳記」，而是把耶穌的話應用在教會真實的牧養需要上。"},{"num":3,"title":"新約正典的形成","time":"3–5 分","pages":"P.5–11","slideHtml":"\n      <div class=\"sl-std\">\n        <div class=\"sl-head\">「新」約正典如何確立？教會的「錨」與「泉源」</div>\n        <div class=\"sl-flow\">\n          <div class=\"sl-step\"><strong>外在衝擊</strong><br>諾斯底異端（馬吉安刪減清單）＋大量託名偽作氾濫</div>\n          <div class=\"sl-arrow\">→</div>\n          <div class=\"sl-step\"><strong>三項辨識準則</strong><br>① 使徒權威<br>② 古書性<br>③ 大公性</div>\n          <div class=\"sl-arrow\">→</div>\n          <div class=\"sl-step\"><strong>漫長自然共識</strong><br>主後 367 亞他那修書信<br>主後 397 迦太基會議確認 27 卷</div>\n        </div>\n        <div class=\"sl-foot-bar\">正典不是主教「投票製造」出來的，而是神透過教會確認最可靠的使徒見證（P.10–11）</div>\n      </div>\n    ","outline":["保羅書信與四福音很早就在各地教會流傳誦讀（西四 16、P52 殘篇、游斯丁「眾使徒的回憶錄」）。","第二世紀兩大危機迫使教會劃清界線：馬吉安只留刪節版路加與十封保羅書信；加上《多馬福音》等託名偽作氾濫（P.7）。","確立正典的三項準則：使徒權威、古書性（使徒時代）、大公性（各地教會普遍接納，P.10）。","主後 367 年亞他那修復活節書信首次完整列出 27 卷，397 年迦太基會議正式確立（P.9）。"],"script":"那後來這 27 卷書怎麼被收進新約的？很多人會想像有一群主教關在會議室裡，拿一張清單逐一舉手投票。作者提醒我們，歷史完全不是這樣！\n\n其實保羅書信和四福音很早就在各地教會廣泛流傳了。真正迫使教會把界線劃清楚的，是第二世紀的兩大危機：一是異端馬吉安大刀刪減聖經，二是市面上冒出大量假託使徒名義的書卷。於是普世教會經過長期、自然的共識，依據「使徒權威、古書性、大公性」三個原則，在主後 367 年亞他那修書信與 397 年迦太基會議確認了我們手中的 27 卷新約。正典就像教會的「錨」和「泉源」，幫助我們在面對層出不窮的挑戰時，始終連回使徒最可靠的見證。"},{"num":4,"title":"兩約之間與希臘化（附地圖 2.1）","time":"5–8 分","pages":"P.13、P.15–19","slideHtml":"\n      <div class=\"sl-split\">\n        <div class=\"sl-split-text\">\n          <div class=\"sl-head\">第二章：道成肉身的處境</div>\n          <ul class=\"sl-list\">\n            <li><strong>主前 721／587 年</strong>：北國亡於亞述、南國亡於巴比倫、聖殿被毀。</li>\n            <li><strong>主前 539 年</strong>：波斯王古列准歸回重建第二聖殿，但夢想幻滅、仍受外邦統治。</li>\n            <li><strong>亞歷山大大帝（主前 336–323）</strong>：以「希臘城邦（<em>polis</em>）」推廣希臘語、體育館、劇場、廟宇。</li>\n            <li><strong>看右圖</strong>：外邦希臘城邦早已包圍並深入以色列地，希臘化就在家門口！</li>\n          </ul>\n        </div>\n        <div class=\"sl-split-img\">\n          <a href=\"maps/map-2-1.png\" target=\"_blank\"><img src=\"maps/map-2-1.png\" alt=\"地圖2.1 以色列地的希臘城邦\"></a>\n          <div class=\"sl-cap\">地圖 2.1 以色列地的希臘城邦（點擊放大）</div>\n        </div>\n      </div>\n    ","outline":["耶穌說的話，是針對第一世紀初以色列猶太人的「目標明確的話」（P.13）。","舊約結尾不是大團圓：亡國被擄後雖歸回建殿，卻仍在外邦統治下，引發「神何時真正介入？」的渴望（P.15–16）。","亞歷山大大帝推動「希臘化」（Hellenization），不是消滅本土文化，而是透過城邦、語言、教育與娛樂與之融合（P.16–18）。","展示地圖 2.1：巴勒斯坦境內到處都是希臘城邦，希臘文化不是遠方的事，就在猶太人家門口。"],"script":"理解了新約是「教牧回應」，接著我們進到第二章。作者說了一句很關鍵的話：「耶穌所說的話，是目標明確的話，針對第一世紀初以色列的猶太人而說。」\n\n傳統主日學常說舊約跟新約之間有「四百年沉默時期」，但讀完這章你會發現，這四百年一點都不沉默，而是以色列歷史最劇烈的震盪期。北國、南國先後亡國，雖然波斯王古列讓他們歸回重建第二聖殿，但他們依然被外邦統治。緊接著亞歷山大大帝來了，他帶著「希臘化」席捲整個地中海。大家看右邊這張地圖 2.1——整個以色列地周圍甚至裡面，密密麻麻全是希臘城邦！體育館、劇場、希臘神廟就在他們家門口，對一個立志單單敬拜獨一真神的民族來說，這是前所未有的文化海嘯。"},{"num":5,"title":"希臘化危機與馬加比革命","time":"8–11 分","pages":"P.20–26","slideHtml":"\n      <div class=\"sl-std\">\n        <div class=\"sl-head\">觸碰底線：安提阿古四世與馬加比武裝起義</div>\n        <div class=\"sl-flow\">\n          <div class=\"sl-step\"><strong>主動希臘化</strong><br>大祭司職位淪為賄賂買賣（耶孫、米奈勞斯），耶路撒冷建體育館</div>\n          <div class=\"sl-arrow\">→</div>\n          <div class=\"sl-step sl-danger\"><strong>主前 167 年紅線</strong><br>安提阿古四世禁割禮、禁妥拉，聖殿引進異教祭祀（「行毀壞可憎的」）</div>\n          <div class=\"sl-arrow\">→</div>\n          <div class=\"sl-step sl-ok\"><strong>馬加比革命</strong><br>祭司馬他提亞與五子起義，重奪潔淨聖殿，建立哈斯摩尼王朝（主前 142–63）</div>\n        </div>\n        <div class=\"sl-foot-bar\">註：此時期亦產生《七十士譯本》與《舊約次經》（更正教不當聖經，但為重要歷史背景，P.20、27–28）</div>\n      </div>\n    ","outline":["巴勒斯坦先由多利買王朝統治（寬容自治），後歸西流古王朝。","安提阿古四世時期，猶太上層菁英（耶孫、米奈勞斯）為了融入國際舞台，賄賂買大祭司職位、主動把耶路撒冷改造成希臘城邦（P.21–23）。","主前 167 年安提阿古四世踩破底線：嚴禁割禮與收藏妥拉，在聖殿行異教獻祭（「那行毀壞可憎的」，P.24）。","祭司馬他提亞與五子（猶大．馬加比）發動游擊戰重奪聖殿，建立獨立的哈斯摩尼王朝（兼任君王與大祭司，P.24–26）。"],"script":"說希臘語本身還不算背叛神，散居埃及的猶太人甚至把舊約翻成希臘文，就是《七十士譯本》。但危機發生在主前 175 年西流古王朝的安提阿古四世上台後。當時耶路撒冷有群上層菁英，自認是「改革家」，為了讓以色列接軌國際，竟然花錢賄賂買下大祭司職位，在聖城蓋起希臘體育館。\n\n後來局勢失控，主前 167 年安提阿古四世直接下令嚴禁割禮、嚴禁收藏律法書，甚至在耶路撒冷聖殿引進異教獻祭——這就是聖經裡稱為「那行毀壞可憎的」事件。這徹底踩破了猶太人的底線！老祭司馬他提亞和他的五個兒子（最有名的就是「鐵錘」猶大．馬加比）揭竿起義，靠著游擊戰竟然奇蹟似地打退大軍、重奪聖殿，還建立了一百多年難得的獨立政權——哈斯摩尼王朝。"},{"num":6,"title":"以色列人的渴望與三種求生策略","time":"11–14 分","pages":"P.14–15、P.28–31","slideHtml":"\n      <div class=\"sl-std\">\n        <div class=\"sl-head\">在亡國困境下：以色列人的三種基本求生策略</div>\n        <div class=\"sl-cols-3\">\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">策略 1：同化融入</div>\n            <p>接受主流希臘／羅馬文化，換取生存、經濟與和平（「像列國一樣」）。</p>\n          </div>\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">策略 2：政治獨立</div>\n            <p>靠軍事武力趕走外邦人，重建大衛的榮耀王國（馬加比模式、奮銳黨）。</p>\n          </div>\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">策略 3：屬靈潔淨</div>\n            <p>嚴守妥拉、忠於聖約；透過「天啟主義」（今世惡人當道、來世神必伸冤）等候神介入。</p>\n          </div>\n        </div>\n        <div class=\"sl-foot-bar\">核心渴望只有一個：「神對以色列的應許，到底要怎麼實現？」（P.14、P.35）</div>\n      </div>\n    ","outline":["不要把這段歷史當成枯燥年表，所有猶太群體其實都在回答同一個問題：「神對以色列的應許何時實現？」","策略一「同化」：認為融入外邦體制才能保住飯碗與國家安定。","策略二「政治獨立」：渴望一位大能的軍事領袖推翻外邦統治。","策略三「屬靈潔淨與天啟盼望」：當現實中惡人昌盛、義人受苦，天啟主義發展出「今世／來世」二元觀，堅信忠心餘民必在來世得賞賜（P.28–31）。"],"script":"德席爾瓦在這一章給了我們一個非常好用的眼鏡：不管這段歷史有多少人名和教派，他們背後其實都在回答同一個渴望——「我們是神的選民，現在卻亡國受壓迫，神的應許到底要怎麼實現？」\n\n面對這個痛點，猶太人發展出三種基本策略：第一種是「同化」，融入希臘或羅馬的主流文化，至少能保住飯碗和和平；第二種是「政治獨立」，像馬加比一樣拿刀反抗，靠武力復興大衛國；第三種是「屬靈潔淨」，認為我們只要把妥拉守得一絲不苟、遠離污染，或者像天啟主義相信「雖然今世惡人當道，但來世神一定會親自介入伸冤」。你會發現，他們每一個選擇背後，其實都帶著很深的信仰焦慮與渴望。"},{"num":7,"title":"救贖如何變成枷鎖","time":"14–18 分","pages":"P.24–26、P.31–35","slideHtml":"\n      <div class=\"sl-std\">\n        <div class=\"sl-head\">當「救命的想像」變成「得救的攔阻與枷鎖」</div>\n        <div class=\"sl-cols-2\">\n          <div class=\"sl-box sl-warn\">\n            <div class=\"sl-box-t\">枷鎖 1：「為妥拉大發熱心」</div>\n            <p>馬他提亞殺死妥協同胞 → 演變為逼迫一切看似動搖妥拉與聖殿的人。<br><strong>例證</strong>：耶穌與司提反遭反對；保羅自白「就熱心說，我是逼迫教會的」（腓三 6，P.24–26）。</p>\n          </div>\n          <div class=\"sl-box sl-warn\">\n            <div class=\"sl-box-t\">枷鎖 2：「軍事／政治彌賽亞」濾鏡</div>\n            <p>龐培主前 63 年闖入至聖所 →《所羅門詩篇》呼求大衛後裔用武力驅逐羅馬。<br><strong>例證</strong>：連門徒復活後都還問「復興以色列國就在這時候嗎？」（徒一 6）；猶太領袖與羅馬把耶穌當叛亂犯處死（P.33）。</p>\n          </div>\n        </div>\n      </div>\n    ","outline":["哈斯摩尼王朝後期腐敗內戰，主前 63 年羅馬龐培將軍進駐耶路撒冷並闖入至聖所，重燃反外邦怒火（P.26、P.32）。","馬加比傳奇＋《所羅門詩篇》塑造出強烈的「地上軍事彌賽亞」想像，這份想像曾是撐過苦難的救贖。","然而它卻變成兩道致命枷鎖：①「為妥拉大發熱心」成了逼迫教會的動力（腓三 6）；②「軍事救主」的單一眼鏡，讓猶太領袖、羅馬當局甚至門徒都誤解耶穌。","這條武力彌賽亞路線，最終導致主後 66–70 年與 132–135 年兩次災難性叛亂（P.33–34）。"],"script":"這是今天第一課最耐人尋味、也最令人心痛的轉折。哈斯摩尼王朝後來自己腐敗內戰，結果把羅馬將軍龐培引進了耶路撒冷。龐培還直接走進聖殿的至聖所參觀，這對猶太人簡直是奇恥大辱。\n\n在這樣的絕境裡，過去馬加比兄弟那種「打敗外邦人、奪回聖殿」的軍事彌賽亞想像，成了整個民族活下去的盼望與救贖。但沒想到，這份曾經救他們撐過苦難的想像，幾十年後卻變成了他們認不出真彌賽亞的「攔阻與枷鎖」！\n\n第一個枷鎖是「為妥拉大發熱心」：任何看起來不尊重律法或聖殿的人，都會被當成害民族再遭天譴的罪人——所以保羅後來承認：「就熱心說，我是逼迫教會的。」第二個枷鎖是「軍事彌賽亞」的眼鏡：大家都在等一位騎戰馬趕走羅馬人的王，連耶穌的門徒到耶穌復活後都還在問「主啊，祢復興以色列國就在這時候嗎？」而猶太領袖跟羅馬官員更是直接套用這副眼鏡，把耶穌當成「煽動叛亂的政治犯」釘上十字架。"},{"num":8,"title":"第一課結尾與第二課預告","time":"18–20 分","pages":"P.35","slideHtml":"\n      <div class=\"sl-cover\">\n        <div class=\"sl-kicker\">第一課小結（P.35）</div>\n        <div class=\"sl-big-title\">絕境中抓緊的「救命想像」<br>有時反而成為認不出神作為的盲點</div>\n        <div class=\"sl-sub\">下週第二課預告：走進羅馬帝國的現場——<br>超級王權下的 6 張「猶太族群角色卡」與文化骨氣！</div>\n      </div>\n    ","outline":["回顧第一課三件事：新約是「教牧回應」、兩約之間以色列人的渴望與三種策略、彌賽亞想像如何從救贖變枷鎖。","留一個反思給會眾：我們今天是不是也常帶著自己的期待去框住神，以至於看不見神真正的工作？","預告第二課：進入羅馬超級王權的現場，用「遊戲角色卡牌」一次看懂福音書裡出現的各種人！"],"script":"所以我們今天第一課要帶走的核心畫面就是這句話：人在絕境中抓緊的「救命想像」，有時反而會變成認不出神真正作為的盲點。當我們用這個角度回頭讀新約，就不會覺得法利賽人只是莫名其妙找耶穌碴，也不會覺得新約只是冷冰冰的條文——我們會看見一群真實掙扎的人，和一位打破所有人想像、走上十字架的救主。\n\n下禮拜第二課，我們就要直接走進羅馬帝國統治下的巴勒斯坦現場！我會用有點像「遊戲角色卡牌」的方式，帶大家認識法利賽人、撒都該人、奮銳黨、愛色尼派這些人到底在幹嘛，以及他們在超級王權的壓迫下，如何守住自己的文化骨氣。我們下週見！"}],
+  script2: [{"num":1,"title":"封面與羅馬超級王權（附地圖 2.2）","time":"0–1.5 分","pages":"P.36–40","slideHtml":"\n      <div class=\"sl-split\">\n        <div class=\"sl-split-text\">\n          <div class=\"sl-kicker\">21世紀基督教新約導論｜第二課（P.36–80）</div>\n          <div class=\"sl-head\">羅馬霸權下的眾生相與文化骨氣</div>\n          <ul class=\"sl-list\">\n            <li><strong>舊約的伏筆</strong>：以色列人曾向神求「像列國一樣強大的王」（撒上八章）。</li>\n            <li><strong>終極衝擊</strong>：人類史上最強的超級王權——羅馬帝國來了（君權神授、<em>Pax Romana</em> 羅馬和平、皇帝崇拜）。</li>\n            <li><strong>政治震撼</strong>：詩人用「救恩、福音」歌頌奧古斯都，路加卻把這兩個詞用在馬槽裡的耶穌（路二 1，P.38）。</li>\n          </ul>\n        </div>\n        <div class=\"sl-split-img\">\n          <a href=\"maps/map-2-2.png\" target=\"_blank\"><img src=\"maps/map-2-2.png\" alt=\"地圖2.2 羅馬帝國和地中海世界\"></a>\n          <div class=\"sl-cap\">地圖 2.2 羅馬帝國和地中海世界（點擊放大）</div>\n        </div>\n      </div>\n    ","outline":["銜接舊約歷史：當年以色列人求一個強大的王；如今史上最強的超級王權「羅馬帝國」來了，但這依然不是他們要的。","展示地圖 2.2：羅馬橫跨整個地中海，奧古斯都結束內戰、帶來和平與繁榮，各省推行「皇帝崇拜」（P.38–40）。","神偏偏在超級王權達到頂峰的時刻，差派一位與世人想像截然不同的彌賽亞（路二 1、三 1）。"],"script":"弟兄姊妹平安！歡迎來到第二課。上週我們講到以色列人對彌賽亞的盼望，今天我們要把鏡頭拉進耶穌降生時的真實世界——羅馬帝國。\n\n不知道大家還記不記得舊約裡，以色列人曾向神求：「給我們立一個強大的王，像列國一樣！」結果到了第一世紀，人類歷史上最強盛的超級王權真的來了——大家看地圖 2.2，羅馬帝國把整個地中海變成了內海，君權神授、幅員廣闊，奧古斯都結束百年內戰，帶來「羅馬和平」。當時的詩人甚至用「救恩」和「福音」這兩個詞來歌頌羅馬皇帝！但這仍然不是以色列人要的。神偏偏就在超級王權達到頂峰的這一刻，差派了一位躺在馬槽裡的彌賽亞。"},{"num":2,"title":"羅馬四層權力與中國古代類比（附地圖 2.3）","time":"1.5–3.5 分","pages":"P.45–55","slideHtml":"\n      <div class=\"sl-split\">\n        <div class=\"sl-split-text\">\n          <div class=\"sl-head\">由上而下的權力金字塔（中國古代類比）</div>\n          <div class=\"sl-pyramid\">\n            <div class=\"sl-pyr p1\"><strong>① 羅馬皇帝</strong>＝中央天子（奧古斯都、提庇留、尼祿、提多、多米田）</div>\n            <div class=\"sl-pyr p2\"><strong>② 羅馬巡撫</strong>＝中央直派總督（彼拉多、腓力斯｜握駐軍與<strong>死刑權</strong>）</div>\n            <div class=\"sl-pyr p3\"><strong>③ 希律家族</strong>＝異族冊封藩王（以東血統｜蓋聖殿也蓋外邦神廟｜三子分治）</div>\n            <div class=\"sl-pyr p4\"><strong>④ 大祭司與公會</strong>＝地方鄉紳自治（亞那、該亞法等親羅馬富裕家族）</div>\n          </div>\n        </div>\n        <div class=\"sl-split-img\">\n          <a href=\"maps/map-2-3.png\" target=\"_blank\"><img src=\"maps/map-2-3.png\" alt=\"地圖2.3 羅馬和希律統治的巴勒斯坦\"></a>\n          <div class=\"sl-cap\">地圖 2.3 羅馬和希律統治的巴勒斯坦（點擊放大）</div>\n        </div>\n      </div>\n    ","outline":["用中國古代大一統帝國的概念，30 秒看懂福音書裡出現的各種官員：天子（皇帝）、欽差總督（巡撫）、異族藩王（希律）、地方鄉紳（公會）。","大希律是以東人血統、靠羅馬冊封，建築成就驚人（擴建第二聖殿、凱撒利亞港），卻也大蓋外邦神廟、晚年殘殺親兒（P.47–48）。","配合地圖 2.3 看大希律死後三子分治：亞基老（猶太地，暴政被廢改由彼拉多等巡撫直轄）、希律安提帕（加利利，斬施洗約翰）、腓力（北方外邦區）。"],"script":"讀福音書常會被「皇帝、巡撫、分封王、大祭司」搞暈，我們借用中國古代的概念一下就懂了：最上面是中央天子「羅馬皇帝」；派駐地方的欽差總督就是「羅馬巡撫」，像彼拉多，手裡握著軍隊跟死刑權；至於「希律家族」，就像歸順朝廷的異族藩王——大希律血統是以東人，靠羅馬冊封作王，一面砸錢擴建耶路撒冷聖殿討好猶太人，一面大蓋外邦神廟討好羅馬。\n\n大家看右邊地圖 2.3，大希律死後國土分給三個兒子：管猶太地的亞基老太殘暴被羅馬廢掉，改由巡撫直接管；管加利利的希律安提帕，就是後來殺施洗約翰、審訊耶穌那位。而在最基層管內政的，則是「大祭司與猶太公會」，就像地方自治的鄉紳長老。"},{"num":3,"title":"受限與被監控的信仰困境（P.53）","time":"3.5–5 分","pages":"P.53–56","slideHtml":"\n      <div class=\"sl-std\">\n        <div class=\"sl-head\">似乎接納、又似乎被控制：大帝國下的屈辱與困境</div>\n        <div class=\"sl-cols-2\">\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">表面上的寬容</div>\n            <ul>\n              <li>准許猶太人遵守古老律法</li>\n              <li>豁免參與皇帝崇拜（改為每日為皇帝獻祭）</li>\n              <li>授權猶太公會自治管理內政</li>\n            </ul>\n          </div>\n          <div class=\"sl-box sl-danger\">\n            <div class=\"sl-box-t\">掐在咽喉上的兩條紅線（P.53）</div>\n            <ul>\n              <li><strong>死刑執行權</strong>牢牢掌握在羅馬巡撫手裡</li>\n              <li><strong>大祭司的聖袍</strong>平常不穿時，必須交給羅馬「保管」！</li>\n            </ul>\n          </div>\n        </div>\n        <div class=\"sl-foot-bar\">關鍵提問：在「給你有限度自由、但隨時被監控」的困境下，信仰群體會分裂出哪幾種路線？</div>\n      </div>\n    ","outline":["點出羅馬統治最微妙的畫面（P.53）：表面准許守律法、免拜皇帝，但「大祭司的外袍平常鎖在羅馬倉庫裡」，隨時提醒你：你的自由是我施捨的！","同理心類比：就像當代處在受限環境中的基督徒——可以聚會、保留特殊性，但聚會內容受審核與監控。這不是貶低誰，而是真實面對這種信仰困境。","帶出下一段：在這種憋屈處境下，猶太社會自然分裂出不同的「生存與愛神路線」，也就是接下來要登場的角色卡牌！"],"script":"我讀這段的時候，被原書第 53 頁的一個小細節震撼到。羅馬表面上對猶太人很寬容：准你守律法、讓你不用拜皇帝（只要每天在聖殿為皇帝獻祭就好）、也讓猶太公會自治。但有兩條死線羅馬絕不放手：第一，死刑權歸羅馬巡撫；第二，「大祭司的聖袍平常不穿的時候，要交由羅馬『保管』」！過節要穿，才向羅馬人借出來。\n\n大家想像一下那種屈辱感——你似乎被接納、可以保留種族特殊性，卻又被牢牢控制，隨時提醒你「你的宗教自由是我施捨的」。其實這很像我們看今天在受限環境中的基督徒：可以聚會，但聚會要報備、受監控。我們講這個絕不是貶低處在困境裡的信徒，而是要同理這種真實的掙扎：當整個民族被包圍在這種超級王權裡，大家自然會吵成一團——「我們到底要怎麼活，才既活得下來、又不背叛神？」接下來，我們就用遊戲角色卡牌，來認識這群做出不同選擇的人！"},{"num":4,"title":"卡牌 1：法利賽人（＋文士）","time":"5–6.5 分","pages":"P.69–71","slideHtml":"\n      <div class=\"sl-rpg rpg-blue\">\n        <div class=\"sl-rpg-top\">\n          <span class=\"sl-rpg-tag\">角色卡 01｜平民菁英</span>\n          <span class=\"sl-rpg-name\">法利賽人（＋文士）</span>\n          <span class=\"sl-rpg-alias\">稱號：民間守道大儒</span>\n        </div>\n        <div class=\"sl-rpg-grid\">\n          <div><strong>⚔️ 核心技能</strong><br>把祭司潔淨條例帶進日常；用「古人的遺傳」把古老律法現代化；信復活與天使。</div>\n          <div><strong>🛡️ 信仰底線</strong><br>盼望全以色列成為「祭司的國度」，絕不被外邦同化（不該簡化為假冒為善）。</div>\n          <div><strong>⚠️ 致命弱點</strong><br>把不守細節的平民當罪人；人的傳統有時反過來壓過書面妥拉。</div>\n          <div><strong>🏁 歷史結局</strong><br>主後 70 年聖殿被毀後主導改革，成為今日拉比猶太教正統！</div>\n        </div>\n      </div>\n    ","outline":["選擇路線：「不碰政治大權，把戰場退回民間會堂與日常生活，死守妥拉！」","平反刻板印象（P.71）：學者提醒不要把法利賽人簡化成假冒為善的壞蛋，他們是對神極度認真的民間意見領袖（像古代書院理學大儒）。","與耶穌的衝突點：他們把「古人的遺傳」提升到與書面妥拉同等權威（可七 8–13）。"],"script":"第一張卡牌，大家最熟的「法利賽人」，跟常與他們並稱的律法專家「文士」。面對羅馬統治，他們選的路線是：不管政治大權，我們在民間死守律法！\n\n作者特別幫他們平反：不要把法利賽人臉譜化成只會演戲的假冒為善之輩。他們其實是民間極受尊敬的平民菁英，就像古代鄉里的理學大儒，真心渴望全以色列都成為神聖潔的「祭司國度」。所以他們想盡辦法把古老農業時代的律法，透過「古人的遺傳」調整成現代城市也能遵守的細則。他們的弱點是容易看輕一般不懂律法的百姓，而且人的傳統有時反過來壓過了聖經本身。但在主後 70 年聖殿被毀後，靠著他們這套路線，猶太教才成功存活下來。"},{"num":5,"title":"卡牌 2：撒都該人","time":"6.5–7.5 分","pages":"P.71–72","slideHtml":"\n      <div class=\"sl-rpg rpg-purple\">\n        <div class=\"sl-rpg-top\">\n          <span class=\"sl-rpg-tag\">角色卡 02｜建制貴族</span>\n          <span class=\"sl-rpg-name\">撒都該人</span>\n          <span class=\"sl-rpg-alias\">稱號：聖殿權貴門閥</span>\n        </div>\n        <div class=\"sl-rpg-grid\">\n          <div><strong>⚔️ 核心技能</strong><br>掌控大祭司職位（如亞那、該亞法家族）與聖殿運作；與羅馬維持務實合作。</div>\n          <div><strong>🛡️ 信仰底線</strong><br>只認「摩西五經」書面妥拉為最高權威；強調人的自由意志。</div>\n          <div><strong>⚠️ 致命弱點</strong><br>不信死人復活、靈魂不朽、天使與來生賞罰（既得利益者不需要來世補償）。</div>\n          <div><strong>🏁 歷史結局</strong><br>權力完全綁在聖殿，主後 70 年聖殿一毀，這個教派從歷史退場！</div>\n        </div>\n      </div>\n    ","outline":["選擇路線：「在體制內與羅馬合作，保住聖殿運作與現有秩序！」","階級屬性：上層貴族與富裕大祭司家族（像亞那、該亞法，約十一 48–50 怕耶穌惹怒羅馬）。","神學特色：只認五經、否認復活與天使；主後 70 年聖殿被毀後就失去舞台（P.72）。"],"script":"第二張卡牌，「撒都該人」。他們是猶太社會的上層貴族與大祭司家族，像審判耶穌的亞那和該亞法。面對羅馬，他們走的是「體制內務實合作派」——只要跟羅馬處得好，聖殿就能繼續運作、百姓就不會被屠殺。\n\n他們只承認摩西五經是最高權威，不買法利賽人「口傳遺傳」的帳，也不信死人復活、天使或來生賞罰。作者很幽默地點出：因為他們今生已經握有權力和財富，自然覺得不需要死後再來補償什麼！但成也聖殿、敗也聖殿，主後 70 年羅馬軍隊一拆毀聖殿，撒都該人也就跟著退出歷史舞台了。"},{"num":6,"title":"卡牌 3：愛色尼派／昆蘭群體","time":"7.5–9 分","pages":"P.72–77","slideHtml":"\n      <div class=\"sl-rpg rpg-teal\">\n        <div class=\"sl-rpg-top\">\n          <span class=\"sl-rpg-tag\">角色卡 03｜沙漠隱修</span>\n          <span class=\"sl-rpg-name\">愛色尼派／昆蘭群體</span>\n          <span class=\"sl-rpg-alias\">稱號：死海古卷抄寫者・末日聖戰士</span>\n        </div>\n        <div class=\"sl-rpg-grid\">\n          <div><strong>⚔️ 核心技能</strong><br>徹底退出腐敗體制、移居死海曠野；凡物公用、嚴格淨身、保存「死海古卷」。</div>\n          <div><strong>🛡️ 信仰底線</strong><br>追求「行為完全」，自認是神預定的「光明之子」與真餘民。</div>\n          <div><strong>⚠️ 致命弱點</strong><br>極端排外、決定論；安息日嚴苛到「羊掉坑裡也不拉上來」（CD 11:13）。</div>\n          <div><strong>🏁 歷史結局</strong><br>主後 68 年遭羅馬軍隊摧毀，留下比既有舊約抄本早一千年的死海古卷！</div>\n        </div>\n      </div>\n    ","outline":["選擇路線：「聖殿跟體制都已經髒了，我們徹底退出社會、躲進沙漠自給自足！」","信仰核心：由「公義的教師」帶領，強烈二元論（光明之子 vs. 黑暗之子）與末日聖戰觀（《戰卷》）。","極端嚴謹的守律法（安息日羊掉坑裡也不救，對照耶穌「安息日是為人設立的」，P.75），並留下珍貴的死海古卷（P.74）。"],"script":"第三張卡牌，新約沒直接點名、卻超級有名的「愛色尼派」與死海旁的「昆蘭群體」。他們看透了耶路撒冷聖殿的腐敗，覺得這體制沒救了，乾脆徹底退隱沙漠，過著凡物公用、極度自律的修道生活。\n\n他們自認是神揀選的「光明之子」，每天抄寫聖經——這就是 1947 年震驚世界的「死海古卷」——同時按著聖戰軍營的規格保持潔淨，等待末日決戰。他們守律法有多嚴苛？耶穌曾問「安息日羊掉在坑裡，誰不把牠拉上來？」如果昆蘭人在現場，會舉手說：「我就不會！」主後 68 年他們被羅馬軍隊消滅，但留下的古卷讓我們看見當時最極致的敬虔與末世渴望。"},{"num":7,"title":"卡牌 4：奮銳黨（＋匕首黨）","time":"9–10 分","pages":"P.56、P.79–80","slideHtml":"\n      <div class=\"sl-rpg rpg-red\">\n        <div class=\"sl-rpg-top\">\n          <span class=\"sl-rpg-tag\">角色卡 04｜武裝革命</span>\n          <span class=\"sl-rpg-name\">奮銳黨（＋匕首黨）</span>\n          <span class=\"sl-rpg-alias\">稱號：地下反抗軍・熱血革命派</span>\n        </div>\n        <div class=\"sl-rpg-grid\">\n          <div><strong>⚔️ 核心技能</strong><br>效法非尼哈與馬加比，游擊戰、匕首黨暗殺親羅馬分子；期待重演約書亞神蹟。</div>\n          <div><strong>🛡️ 信仰底線</strong><br>「除了神沒有主！」絕不向凱撒納稅或屈膝。</div>\n          <div><strong>⚠️ 致命弱點</strong><br>耶路撒冷圍城時內部三派自相殘殺；把信仰綁在武力起義上。</div>\n          <div><strong>🏁 歷史結局</strong><br>主後 66–70 年起義慘敗，導致聖殿被毀、瑪撒大堡壘覆滅！</div>\n        </div>\n      </div>\n    ","outline":["選擇路線：「拒絕被施捨的自由！除了神沒有主，拿刀推翻羅馬！」","歷史類比：就像中國歷史上「反清復明」的地下秘密結社，帶著濃厚的聖戰與神蹟期待（如丟大、埃及人，P.79–80）。","新約關聯：耶穌十二門徒裡就有一位「奮銳黨的西門」；羅馬當局也一直把耶穌當成他們同路人。"],"script":"第四張卡牌，「奮銳黨」跟更激進的暗殺組織「匕首黨」。他們就像中國歷史上「反清復明」的地下反抗軍，最核心的口號只有一句：「除了神，沒有主！」他們受不了大祭司聖袍鎖在羅馬人手裡的屈辱，效法馬加比拿起武器反抗。\n\n耶穌的十二門徒裡，竟然就有一位「奮銳黨的西門」——同時旁邊還坐著替羅馬收稅的稅吏馬太！你可以想像耶穌的團隊張力有多大。而奮銳黨最終在主後 66 年發動全面起義，卻在耶路撒冷圍城時自己分成三派自相殘殺，釀成了主後 70 年聖殿被毀的大悲劇。"},{"num":8,"title":"卡牌 5 & 特別卡：撒馬利亞人／施洗約翰","time":"10–11.5 分","pages":"P.78–80","slideHtml":"\n      <div class=\"sl-cols-2\">\n        <div class=\"sl-rpg rpg-amber\">\n          <div class=\"sl-rpg-top\">\n            <span class=\"sl-rpg-tag\">角色卡 05｜邊緣表親</span>\n            <span class=\"sl-rpg-name\">撒馬利亞人</span>\n          </div>\n          <p class=\"sl-rpg-mini\"><strong>路線</strong>：北國後代，只認撒馬利亞五經、堅持在基利心山敬拜，盼望「一位像摩西的先知」（申十八 18）。<br><strong>結局</strong>：長期受猶太人歧視，卻成為早期教會極有果效的宣教工場（約四、徒八）。</p>\n        </div>\n        <div class=\"sl-rpg rpg-green\">\n          <div class=\"sl-rpg-top\">\n            <span class=\"sl-rpg-tag\">特別卡｜非暴力先知</span>\n            <span class=\"sl-rpg-name\">施洗約翰</span>\n          </div>\n          <p class=\"sl-rpg-mini\"><strong>路線</strong>：同樣在曠野約旦河重演「出埃及」範例，卻<strong>不拿刀劍</strong>，而是呼召百姓悔改、行公義、受洗。<br><strong>結局</strong>：影響力過大又抨擊希律安提帕違背律法娶弟媳，遭忌憚斬首（P.49、80）。</p>\n        </div>\n      </div>\n    ","outline":["撒馬利亞人：北國後代，被猶太人視為混血歧視、聖殿曾被哈斯摩尼拆毀，卻在福音書與使徒行傳成為早期宣教突破口（P.78–79）。","施洗約翰（特別卡）：示範了一種「非暴力、以悔改為核心」的曠野復興運動，連猶太史家約瑟夫都對他另眼相看（P.80）。","對比伏筆：連非暴力的施洗約翰都被當權者怕到斬首，可見當時政治神經有多緊繃！"],"script":"最後快速看兩張特別卡。左邊是「撒馬利亞人」，他們是北國後代，被猶太人當成混血看不起，聖殿還曾被猶太人拆掉；他們只認自己的五經、在基利心山敬拜，卻成為耶穌打破隔閡、後來初代教會宣教大豐收的地方。\n\n右邊這張特別卡是「施洗約翰」。大家注意看：他跟革命分子一樣在曠野約旦河發起運動，重演「出埃及」的場景，但他完全不拿刀劍，而是呼召人悔改受洗。連不信耶穌的猶太史家約瑟夫都稱讚他！結果因為影響力太大、又公開指責希律安提帕娶弟媳，還是被當權者怕到直接斬首。可見當時的政治氣氛緊繃到什麼程度！"},{"num":9,"title":"壓迫下的四大文化支柱","time":"11.5–15 分","pages":"P.59–69","slideHtml":"\n      <div class=\"sl-std\">\n        <div class=\"sl-head\">亡國卻不被同化：維繫民族認同的四大文化支柱</div>\n        <div class=\"sl-cols-2\">\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">① 妥拉與「示瑪」（P.59–60）</div>\n            <p>每天早晚背兩次（申六 4–9）；衣邊做繸子、手臂與額頭戴藏經匣、門框掛經匣——把獨一神刻進日常。</p>\n          </div>\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">② 聖殿與獻祭（P.60–62）</div>\n            <p>外邦人院→女院→以色列院→祭司院→至聖所；每日早晚常獻的祭（<em>tamid</em>），維繫與聖潔之神的立約。</p>\n          </div>\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">③ 節期年曆（P.62–66）</div>\n            <p>安息日＋三大朝聖節（逾越節、五旬節、住棚節）＋贖罪日、修殿節、普珥日。<strong>例</strong>：住棚節澆奠祈雨 → 耶穌宣告「活水江河」（約七 37）！</p>\n          </div>\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">④ 會堂與祈禱（P.66–69）</div>\n            <p>散居各地的聚集中心，每週讀經、背「十八祝禱」呼求神赦罪、醫治、招聚被擄之人，也成為早期教會組織的參照。</p>\n          </div>\n        </div>\n      </div>\n    ","outline":["雖然內部教派吵翻天，但所有猶太人有四大共同的文化支柱，讓他們在帝國包圍下絕不被同化。","妥拉與「示瑪」（每天背兩次、繸子、經匣）、聖殿與獻祭、周而復始的節期年曆、以及遍布各地的會堂與「十八祝禱」。","舉一個「懂背景立刻讀懂聖經」的震撼例子：住棚節前七天祭司用水澆奠祈雨，第八天耶穌站起來大喊「人若渴了，可以到我這裡來喝……流出活水的江河來」（約七 37–39，P.65）！"],"script":"看了這麼多教派分歧，你可能會問：他們吵成這樣，為什麼整個民族沒有散掉、沒有被羅馬同化？因為他們有四根極其堅固的文化支柱：\n\n第一是「妥拉與示瑪」——每天早晚背誦兩次「以色列啊，你要聽！耶和華我們神是獨一的主」，還把經文做成繸子、戴在額頭手臂上、掛在門框上。第二是「聖殿與獻祭」，每天早晚獻祭不斷。第三是「節期年曆」，從每週安息日到逾越節、五旬節、住棚節，用一年的韻律把神拯救的故事刻進骨子裡。大家記不記得約翰福音七章，耶穌大喊「人若渴了，可以到我這裡來喝」？如果你懂住棚節前七天祭司每天用水澆奠求神降雨，就知道第八天耶穌站起來宣告自己是「活水江河」，現場有多震撼！第四則是遍布各地的「會堂與十八祝禱」，讓散居全世界的猶太人即使去不了聖殿，依然彼此相連。"},{"num":10,"title":"主後 70 年與「上一代人的骨氣」","time":"15–17 分","pages":"P.56–59","slideHtml":"\n      <div class=\"sl-std\">\n        <div class=\"sl-head\">主後 70 年聖殿被毀：猶太教的轉型與「上一代人的骨氣」</div>\n        <div class=\"sl-flow\">\n          <div class=\"sl-step sl-danger\"><strong>主後 70 年大災難</strong><br>提多攻陷耶路撒冷、拆毀聖殿；瑪撒大死守三年覆滅</div>\n          <div class=\"sl-arrow\">→</div>\n          <div class=\"sl-step\"><strong>沒有聖殿的猶太教</strong><br>拉比（雅麥尼亞會議）以「妥拉＋會堂＋祈禱行善」取代獻祭</div>\n          <div class=\"sl-arrow\">→</div>\n          <div class=\"sl-step\"><strong>教會與會堂分道揚鑣</strong><br>猶太教趨向單一化，教會與猶太會堂正式割裂（P.58–59）</div>\n        </div>\n        <div class=\"sl-foot-bar\">同理視角：就像我們看經歷過戰亂與苦難的「上一代人」——外人覺得頑固，其實那是活下來的驕傲與骨氣！</div>\n      </div>\n    ","outline":["主後 70 年提多拆毀第二聖殿，對猶太信仰造成毀滅性打擊（六百多年來的中心瞬間消失）。","在拉比約哈難與雅麥尼亞會議領導下，猶太教靠著「妥拉、悔改、祈禱、行善、會堂」成功轉型存活；但也因此收緊界線，使教會與猶太會堂正式分道揚鑣（P.58–59）。","情感共鳴：我們看猶太人死守規矩與驕傲，就像看經歷過戰亂匱乏的上一代人——那份看似固執的堅持，其實是他們在壓迫中沒被世界吞噬的骨氣。"],"script":"到了主後 70 年，最可怕的事發生了——羅馬將軍提多攻破耶路撒冷、拆毀聖殿，殘餘反抗軍在瑪撒大堡壘死守三年後覆滅。六百多年來與神相遇的中心一夕崩塌，但猶太教竟然沒有滅亡！拉比們帶領百姓用「遵守妥拉、祈禱、悔改、會堂」取代了聖殿獻祭，也從此收緊正統界線，讓基督教會與猶太會堂正式分道揚鑣。\n\n讀到這裡，我常覺得我們今天看第一世紀猶太人的文化驕傲跟固執，很像我們看經歷過戰亂與苦難的上一代人：外人可能覺得他們怎麼那麼死板、那麼愛守老規矩，但等你懂了他們走過的壓迫與屈辱，你就會明白——那是他們用來保護自己不被世界吞噬的驕傲與骨氣。"},{"num":11,"title":"總結定調：為何要懂文化、環境與政治？","time":"17–20 分","pages":"兩課總結","slideHtml":"\n      <div class=\"sl-std\">\n        <div class=\"sl-head\">兩堂開場課總結：為什麼讀新約一定要懂文化、環境與政治？</div>\n        <div class=\"sl-cols-3\">\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">1. 看懂基督為何被定罪</div>\n            <p>羅馬怕祂是叛亂犯、祭司怕祂害聖殿被毀、法利賽人怕祂動搖民族底線。</p>\n          </div>\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">2. 看懂教會為何受迫害</div>\n            <p>宣告「耶穌是主」而非「凱撒是主」，在帝國眼中就是威脅秩序的邊緣團體（P.4、43）。</p>\n          </div>\n          <div class=\"sl-box\">\n            <div class=\"sl-box-t\">3. 看懂新約為何這樣寫</div>\n            <p>外邦人要不要守割禮？怎麼面對羅馬政權？每一卷書都是神在真實苦難中賜下的「教牧回應」！</p>\n          </div>\n        </div>\n        <div class=\"sl-foot-bar\">下週交棒：下一位引言者將接續「希羅宗教」，帶我們看外邦世界的信仰現場！</div>\n      </div>\n    ","outline":["總結兩堂課的核心目標：我們學歷史人文不是為了背考題，而是為了拿到讀懂新約的「總鑰匙」。","三點收束：① 看懂人們為何定罪並拒絕基督；② 看懂初代教會為何面臨逼迫；③ 看懂教會內部為何有各種教義爭論與誤解。","正式交棒給下一位引言者（從 P.80 下半「希羅宗教」開始）。"],"script":"最後兩分鐘，我想把這兩堂課收束在一個問題上：我們為什麼要花這麼多力氣認識第一世紀的政治、文化跟環境？\n\n因為正是在這樣「超級王權包圍、文化焦慮、彌賽亞期待」的真實景況下，才有了後來人們對基督的定罪與不接納——羅馬怕祂造反、祭司怕聖殿被毀、法利賽人怕底線失守；也才有了基督教形成之後的迫害——因為宣告「耶穌是主」在帝國眼裡就是挑戰凱撒；也才有了教會內部對教義的各種爭論與誤解，於是神感動新約作者寫下一卷又一卷的「教牧回應」。\n\n歷史人文不是冷冰冰的知識，它是讓我們聽懂神在真實世界裡向人說話的鑰匙。前兩堂的開場就到這裡，下週將交棒給下一位引言者，帶大家繼續探索「希羅宗教」與外邦世界。謝謝大家！"}]
+};
+const VALID_VIEWS = ['home', 'script1', 'script2', 'handbook', 'summary', 'lesson1', 'lesson2'];
+const deckState = { script1: 0, script2: 0 };
+let currentView = 'home';
 
-function renderToc(viewId) {
+function renderDeck(deckId, idx) {
+  const slides = DECKS[deckId];
+  if (!slides) return;
+  if (idx < 0) idx = 0;
+  if (idx >= slides.length) idx = slides.length - 1;
+  deckState[deckId] = idx;
+  const s = slides[idx];
+
+  document.getElementById(deckId + '-stage').innerHTML = s.slideHtml;
+  document.getElementById(deckId + '-counter').textContent = '第 ' + s.num + ' / ' + slides.length + ' 頁';
+  document.getElementById(deckId + '-time').textContent = '⏱ ' + s.time;
+  document.getElementById(deckId + '-pages').textContent = '📖 ' + s.pages;
+  document.getElementById(deckId + '-prev').disabled = idx === 0;
+  document.getElementById(deckId + '-next').disabled = idx === slides.length - 1;
+
+  document.getElementById(deckId + '-outline').innerHTML = s.outline.map(item => '<li>' + item + '</li>').join('');
+  document.getElementById(deckId + '-script').innerHTML = s.script.split(/\n\n+/).map(p => '<p>' + p + '</p>').join('');
+
+  if (currentView === deckId) {
+    renderDeckToc(deckId, idx);
+  }
+}
+
+function renderDeckToc(deckId, activeIdx) {
+  const tocBar = document.getElementById('tocBar');
+  const tocInner = document.getElementById('tocInner');
+  const slides = DECKS[deckId];
+  tocInner.innerHTML = slides.map((s, i) => {
+    const cls = i === activeIdx ? 'toc-link active-slide' : 'toc-link';
+    return '<a class="' + cls + '" href="#' + deckId + '-' + s.num + '" data-deck-jump="' + deckId + '" data-slide-idx="' + i + '">' + s.num + '. ' + s.title + '</a>';
+  }).join('');
+  tocBar.classList.add('visible');
+  const activeEl = tocInner.querySelector('.active-slide');
+  if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function renderDocToc(viewId) {
   const tocBar = document.getElementById('tocBar');
   const tocInner = document.getElementById('tocInner');
   const list = TOC_MAP[viewId] || [];
@@ -627,15 +739,23 @@ function renderToc(viewId) {
   tocInner.scrollLeft = 0;
 }
 
-function showView(viewId, scrollTargetId) {
+function showView(viewId, scrollTargetId, slideIdx) {
   if (!VALID_VIEWS.includes(viewId)) viewId = 'home';
+  currentView = viewId;
   document.querySelectorAll('.view-panel').forEach(el => {
     el.classList.toggle('active', el.id === 'view-' + viewId);
   });
   document.querySelectorAll('.nav-tab').forEach(el => {
     el.classList.toggle('active', el.dataset.view === viewId);
   });
-  renderToc(viewId);
+
+  if (DECKS[viewId]) {
+    renderDeck(viewId, typeof slideIdx === 'number' ? slideIdx : deckState[viewId]);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
+
+  renderDocToc(viewId);
   if (scrollTargetId) {
     const target = document.getElementById(scrollTargetId);
     if (target) {
@@ -652,30 +772,91 @@ function handleHash() {
     showView(raw);
     return;
   }
-  const match = raw.match(/^(handbook|summary|lesson1|lesson2)-sec-/);
-  if (match) {
-    showView(match[1], raw);
+  const deckMatch = raw.match(/^(script1|script2)-(d+)$/);
+  if (deckMatch) {
+    showView(deckMatch[1], null, parseInt(deckMatch[2], 10) - 1);
+    return;
+  }
+  const secMatch = raw.match(/^(handbook|summary|lesson1|lesson2)-sec-/);
+  if (secMatch) {
+    showView(secMatch[1], raw);
     return;
   }
   showView('home');
 }
 
+// Button & TOC clicks
 document.addEventListener('click', (e) => {
+  const jump = e.target.closest('a[data-deck-jump]');
+  if (jump) {
+    e.preventDefault();
+    const d = jump.dataset.deckJump;
+    const idx = parseInt(jump.dataset.slideIdx, 10);
+    history.replaceState(null, '', '#' + d + '-' + (idx + 1));
+    renderDeck(d, idx);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
   const a = e.target.closest('a[data-view]');
   if (a) {
     e.preventDefault();
     const v = a.dataset.view;
-    if (location.hash !== '#' + v) {
-      history.pushState(null, '', '#' + v);
-    }
+    if (location.hash !== '#' + v) history.pushState(null, '', '#' + v);
     showView(v);
+  }
+});
+
+// Prev / Next buttons & touch swipe
+['script1', 'script2'].forEach(d => {
+  document.getElementById(d + '-prev').addEventListener('click', () => {
+    const nextIdx = deckState[d] - 1;
+    if (nextIdx >= 0) {
+      history.replaceState(null, '', '#' + d + '-' + (nextIdx + 1));
+      renderDeck(d, nextIdx);
+    }
+  });
+  document.getElementById(d + '-next').addEventListener('click', () => {
+    const nextIdx = deckState[d] + 1;
+    if (nextIdx < DECKS[d].length) {
+      history.replaceState(null, '', '#' + d + '-' + (nextIdx + 1));
+      renderDeck(d, nextIdx);
+    }
+  });
+  let touchStartX = 0;
+  const stage = document.getElementById(d + '-stage');
+  stage.addEventListener('touchstart', (ev) => { touchStartX = ev.changedTouches[0].screenX; }, { passive: true });
+  stage.addEventListener('touchend', (ev) => {
+    const dx = ev.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) < 50) return;
+    if (dx < 0 && deckState[d] < DECKS[d].length - 1) {
+      const ni = deckState[d] + 1;
+      history.replaceState(null, '', '#' + d + '-' + (ni + 1));
+      renderDeck(d, ni);
+    } else if (dx > 0 && deckState[d] > 0) {
+      const ni = deckState[d] - 1;
+      history.replaceState(null, '', '#' + d + '-' + (ni + 1));
+      renderDeck(d, ni);
+    }
+  }, { passive: true });
+});
+
+// Keyboard Left/Right navigation for decks
+document.addEventListener('keydown', (e) => {
+  if (!DECKS[currentView]) return;
+  if (e.key === 'ArrowLeft' && deckState[currentView] > 0) {
+    const ni = deckState[currentView] - 1;
+    history.replaceState(null, '', '#' + currentView + '-' + (ni + 1));
+    renderDeck(currentView, ni);
+  } else if (e.key === 'ArrowRight' && deckState[currentView] < DECKS[currentView].length - 1) {
+    const ni = deckState[currentView] + 1;
+    history.replaceState(null, '', '#' + currentView + '-' + (ni + 1));
+    renderDeck(currentView, ni);
   }
 });
 
 window.addEventListener('hashchange', handleHash);
 handleHash();
 
-// Register scoped Service Worker for full offline iPad support
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
     const badge = document.getElementById('offlineBadge');
