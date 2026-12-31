@@ -314,6 +314,8 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbyjxsCWM8-w-BPdvd80ZyE8ruYzwbx-e5z3ked_V2Tyn0tAvGVbHget9qrLZuDH0obl/exec";
+  const CONCERT_API_URL = "https://script.google.com/macros/s/AKfycbxRfhAwbgl40DesqwCfBPLRthzO7WAO7NyPoeO6_oa5XkKnCGX3jg4ieINIwZS56qZD/exec";
+  const CONCERT_SITE_URL = "https://sites.google.com/gbc.org.tw/friday-concert/";
 
   const TYPE_COLORS = {
     '音樂': { bg: '#E0EEF7', fg: '#2C5F8A' },
@@ -588,6 +590,50 @@
     }
   }
 
+  function normalizeTitleKey(str) {
+    return (str || '').toString()
+      .replace(/[\s「」『』《》“”"'()（）・‧\-–—?？!！]/g, '')
+      .toLowerCase();
+  }
+
+  function convertConcertEvents(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    return rawList
+      .filter(ev => ev && ev.year && ev.month && ev.day && ev.title)
+      .map(ev => ({
+        date: `${ev.year}/${String(ev.month).padStart(2, '0')}/${String(ev.day).padStart(2, '0')}`,
+        weekday: '五',
+        type: '週五音樂會',
+        title: ev.title.toString().replace(/\s*\n\s*/g, ' ').trim(),
+        time: '1930',
+        location: '大堂',
+        description: '',
+        note: '',
+        link: CONCERT_SITE_URL,
+      }));
+  }
+
+  function mergeEvents(churchEvents, concertEvents) {
+    const merged = Array.isArray(churchEvents) ? [...churchEvents] : [];
+    const converted = convertConcertEvents(concertEvents);
+
+    converted.forEach(cEv => {
+      const cKey = normalizeTitleKey(cEv.title);
+      const isDup = merged.some(mEv => {
+        if (mEv.date !== cEv.date) return false;
+        const mKey = normalizeTitleKey(mEv.title);
+        return mKey && cKey && (mKey === cKey || mKey.includes(cKey) || cKey.includes(mKey));
+      });
+      if (!isDup) merged.push(cEv);
+    });
+
+    merged.sort((a, b) => {
+      if (a.date !== b.date) return a.date.localeCompare(b.date);
+      return formatTime(a.time).localeCompare(formatTime(b.time));
+    });
+    return merged;
+  }
+
   function init(events) {
     allEvents = events;
     const today = new Date();
@@ -597,9 +643,16 @@
   }
 
   if (API_URL) {
-    fetch(API_URL)
-      .then(res => res.json())
-      .then(init)
+    const churchPromise = fetch(API_URL).then(res => res.json());
+    const concertPromise = CONCERT_API_URL
+      ? fetch(CONCERT_API_URL).then(res => res.json()).catch(err => {
+          console.warn('週五音樂會資料載入失敗，略過合併:', err);
+          return [];
+        })
+      : Promise.resolve([]);
+
+    Promise.all([churchPromise, concertPromise])
+      .then(([churchEvents, concertEvents]) => init(mergeEvents(churchEvents, concertEvents)))
       .catch(err => {
         console.error('無法載入資料:', err);
         document.getElementById('loading').innerHTML = '❌ 載入失敗，請確認網址是否正確';
