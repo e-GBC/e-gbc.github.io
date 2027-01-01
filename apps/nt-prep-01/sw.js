@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nt-prep-01-v4';
+const CACHE_NAME = 'nt-prep-01-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -6,9 +6,16 @@ const ASSETS = [
   './maps/map-2-1.png',
   './maps/map-2-2.png',
   './maps/map-2-3.png',
+  './img/l1-p1-cover.jpg',
+  './img/l1-p2-pastoral-letters.jpg',
+  './img/l1-p4-canon-anchor.jpg',
   './img/l1-p5-dream-vs-reality.jpg',
   './img/l1-p7-hellenization.jpg',
-  './img/l1-p11-pompey.jpg'
+  './img/l1-p8-antiochus-crisis.jpg',
+  './img/l1-p9-maccabees.jpg',
+  './img/l1-p10-three-strategies.jpg',
+  './img/l1-p11-pompey.jpg',
+  './img/l1-p12-messiah-contrast.jpg'
 ];
 
 self.addEventListener('install', (event) => {

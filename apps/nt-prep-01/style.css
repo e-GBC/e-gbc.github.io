@@ -230,6 +230,9 @@ th { background: #f3f4f6; font-weight: 600; }
 @media (max-width: 640px) { .sl-rpg-grid { grid-template-columns: 1fr; } }
 
 /* Illustrated Hero Slides & Chinese/World Timeline */
+.sl-cover-bg { background-size: cover; background-position: center; border-radius: 10px; padding: 34px 20px !important; }
+.sl-banner-wrap { margin-bottom: 12px; border-radius: 8px; overflow: hidden; background: #0b1120; }
+.sl-banner-img { width: 100%; max-height: 220px; object-fit: cover; object-position: center 35%; display: block; border-radius: 8px; }
 .sl-hero-wrap { position: relative; border-radius: 8px; overflow: hidden; background: #0b1120; }
 .sl-hero-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
 .sl-hero-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; font-size: 0.86rem; }
