@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>讀經 APP 搬家了 | 懷恩堂數位事工</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="2026讀經">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1565c0">
+    <link rel="icon" type="image/png" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            background: #f3f6fa;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+        }
+
+        .card {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 26px 22px 24px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8f1fd;
+            color: #1565c0;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 1.3;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .lead {
+            font-size: 18px;
+            line-height: 1.65;
+            color: #334155;
+            margin-bottom: 18px;
+        }
+
+        .steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 16px 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            font-size: 18px;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #1565c0;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .btn-copy {
+            width: 100%;
+            min-height: 60px;
+            border: none;
+            border-radius: 14px;
+            background: #1565c0;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(21, 101, 192, 0.28);
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-copy:active {
+            transform: scale(0.985);
+        }
+
+        .btn-copy.copied {
+            background: #16803c;
+            box-shadow: 0 4px 14px rgba(22, 128, 60, 0.28);
+        }
+
+        .copy-hint {
+            min-height: 26px;
+            margin-top: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #16803c;
+            text-align: center;
+        }
+
+        .copy-hint.warn {
+            color: #b45309;
+        }
+
+        .url-box {
+            margin-top: 12px;
+            padding: 13px 14px;
+            background: #f1f5f9;
+            border: 1.5px dashed #94a3b8;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .url-label {
+            display: block;
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        .url-text {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            word-break: break-all;
+            user-select: all;
+            -webkit-user-select: all;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <div class="badge">懷恩堂 2027 讀經計畫</div>
+        <h1>讀經 APP 搬家了</h1>
+        <p class="lead">
+            2027 年的讀經 APP 換了新網址。這個舊圖示打開後不會記住您的 LINE 綁定，請花一分鐘換成新圖示。
+        </p>
+
+        <ol class="steps">
+            <li>
+                <span class="step-num">1</span>
+                <span>按下面的「複製新網址」。</span>
+            </li>
+            <li>
+                <span class="step-num">2</span>
+                <span>打開 <strong id="browser-name">Safari</strong>，貼上網址前往。</span>
+            </li>
+            <li>
+                <span class="step-num">3</span>
+                <span>在新的讀經 APP 綁定 LINE（只要一次）。</span>
+            </li>
+            <li>
+                <span class="step-num">4</span>
+                <span>照 APP 裡「儲存網頁」的說明，重新加入主畫面。</span>
+            </li>
+            <li>
+                <span class="step-num">5</span>
+                <span>回到主畫面，把這個舊圖示刪掉。</span>
+            </li>
+        </ol>
+
+        <button type="button" id="copy-btn" class="btn-copy">複製新網址</button>
+        <div id="copy-hint" class="copy-hint" aria-live="polite"></div>
+
+        <div class="url-box">
+            <span class="url-label">新網址（若無法複製，可長按或手動輸入）</span>
+            <span id="new-url-text" class="url-text">https://egbc-app.vercel.app/bible</span>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            var NEW_URL = "https://egbc-app.vercel.app/bible";
+            var isAndroid = /\bAndroid\b/i.test(navigator.userAgent);
+            var browserLabel = isAndroid ? "Chrome 瀏覽器" : "Safari";
+            var browserEl = document.getElementById("browser-name");
+            if (browserEl) browserEl.textContent = browserLabel;
+
+            var btn = document.getElementById("copy-btn");
+            var hint = document.getElementById("copy-hint");
+
+            function fallbackCopy(text) {
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.top = "-9999px";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try { ta.setSelectionRange(0, text.length); } catch (e) {}
+                var ok = false;
+                try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+                document.body.removeChild(ta);
+                return ok;
+            }
+
+            function markCopied() {
+                btn.textContent = "已複製";
+                btn.classList.add("copied");
+                hint.classList.remove("warn");
+                hint.textContent = "已複製！現在請打開 " + browserLabel + " 貼上網址";
+            }
+
+            function markManual() {
+                hint.classList.add("warn");
+                hint.textContent = "請長按下方網址複製，或手動輸入至 " + browserLabel;
+            }
+
+            btn.addEventListener("click", function () {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(NEW_URL).then(markCopied, function () {
+                        if (fallbackCopy(NEW_URL)) markCopied();
+                        else markManual();
+                    });
+                } else {
+                    if (fallbackCopy(NEW_URL)) markCopied();
+                    else markManual();
+                }
+            });
+
+            if ("serviceWorker" in navigator) {
+                window.addEventListener("load", function () {
+                    navigator.serviceWorker.register("./service-worker.js")
+                        .then(function (reg) { reg.update().catch(function () {}); })
+                        .catch(function () {});
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

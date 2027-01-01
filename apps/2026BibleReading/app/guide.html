@@ -7,11 +7,22 @@
     (function () {
       var NEW_URL = "https://egbc-app.vercel.app/bible";
       var LIFF_URL = "https://liff.line.me/2011613179-9psdudWJ";
+      var MOVED_URL = "moved.html";
       var START = Date.UTC(2026, 11, 31, 16, 0, 0); // = 2027-01-01 00:00 台北時間
       try {
         var q = new URLSearchParams(location.search);
         if (q.get("stay") === "2026") { sessionStorage.setItem("stay2026", "1"); }
         if (sessionStorage.getItem("stay2026") === "1") return;
+        var standalone =
+          window.navigator.standalone === true ||
+          (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) ||
+          q.get("testmoved") === "1";
+        if (standalone) {
+          window.__redirecting2027 = true;
+          location.replace(MOVED_URL);
+          return;
+        }
         var now = q.get("test2027") === "1" ? START : Date.now();
         if (now < START) return;
         var inLine = /\bLine\//i.test(navigator.userAgent);
@@ -23,8 +34,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>使用說明書 | 懷恩堂數位事工</title>
     <meta name="description" content="台北懷恩堂 2026 聖經讀經計畫應用程式使用指南">
-    <link rel="stylesheet" href="css/guide.css?v=1.1.31">
-    <link id="theme-link" rel="stylesheet" href="css/theme-light.css?v=1.1.31">
+    <link rel="stylesheet" href="css/guide.css?v=1.1.32">
+    <link id="theme-link" rel="stylesheet" href="css/theme-light.css?v=1.1.32">
     <style>
         .btn-action {
             background: #2c3e50;
@@ -270,7 +281,7 @@
         if (savedTheme === 'dark') {
             document.body.classList.add('dark-theme');
             const themeLink = document.getElementById('theme-link');
-            if (themeLink) themeLink.href = 'css/theme-dark.css?v=1.1.31';
+            if (themeLink) themeLink.href = 'css/theme-dark.css?v=1.1.32';
         }
         document.body.classList.add('guide-page-body');
 
