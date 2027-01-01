@@ -246,6 +246,43 @@ th { background: #f3f4f6; font-weight: 600; }
 .tl-hot .tl-yr { color: #fca5a5; }
 .tl-cn { font-size: 12px; color: #fde68a; background: rgba(15,23,42,0.4); padding: 5px 6px; border-radius: 5px; margin-top: auto; }
 
+/* Multi-panel Narrative Storyboard & Domino Layouts (v2 Paper-Cut) */
+.sl-paper-cover { background-size: cover; background-position: center bottom; border-radius: 10px; padding: 36px 24px !important; color: #2b313a !important; }
+.sl-paper-cover .sl-kicker { color: #5b6572 !important; }
+.sl-paper-cover .sl-big-title { color: #1e242c !important; }
+.sl-paper-cover .sl-sub { color: #475260 !important; }
+.sl-paper-cover .sl-pill-row span { background: rgba(30,36,44,0.08) !important; border-color: rgba(30,36,44,0.2) !important; color: #1e242c !important; }
+
+.sl-strip-2, .sl-strip-3, .sl-strip-4 { display: grid; gap: 10px; margin-bottom: 10px; }
+.sl-strip-2 { grid-template-columns: repeat(2, 1fr); }
+.sl-strip-3 { grid-template-columns: repeat(3, 1fr); }
+.sl-strip-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 720px) { .sl-strip-2, .sl-strip-3, .sl-strip-4 { grid-template-columns: 1fr; } }
+
+.sl-pcard { background: #faf9f6; border: 1px solid #d7d3cb; border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; color: #2c343d; }
+.sl-pcard img { width: 100%; height: 156px; object-fit: cover; display: block; background: #efede8; }
+.sl-pcard.tall img { height: 184px; }
+.sl-pcard-body { padding: 9px 11px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.sl-pcard-t { font-size: 0.9rem; font-weight: 700; color: #1f2933; display: flex; align-items: center; gap: 6px; }
+.sl-pcard-badge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 5px; background: #4a5560; color: #fff; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.sl-pcard-badge.hot { background: #9e423a; }
+.sl-pcard-p { font-size: 0.8rem; line-height: 1.45; color: #4a5560; margin: 0; }
+
+.sl-domino-row { display: flex; align-items: stretch; gap: 6px; margin-bottom: 10px; }
+.sl-domino-row .sl-pcard { flex: 1; min-width: 0; }
+.sl-domino-row .sl-pcard img { height: 162px; }
+.sl-domino-arr { display: flex; align-items: center; color: #94a3b8; font-weight: 700; font-size: 1.05rem; flex-shrink: 0; }
+@media (max-width: 780px) { .sl-domino-row { flex-direction: column; } .sl-domino-arr { justify-content: center; transform: rotate(90deg); } }
+
+.sl-map-split { display: grid; grid-template-columns: 38% 1fr; gap: 12px; margin-bottom: 10px; align-items: stretch; }
+@media (max-width: 700px) { .sl-map-split { grid-template-columns: 1fr; } }
+.sl-map-col { background: #f3f0ea; border: 1px solid #d7d3cb; border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; }
+.sl-map-col img { width: 100%; height: 100%; min-height: 240px; max-height: 320px; object-fit: contain; display: block; background: #f2efe9; }
+.sl-right-col { display: flex; flex-direction: column; gap: 8px; }
+.sl-right-col .sl-pcard img { height: 196px; }
+.sl-right-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 8px; height: 100%; }
+.sl-right-stack .sl-pcard img { height: 108px; }
+
 /* Deck Controls */
 .deck-controls {
   display: flex;
