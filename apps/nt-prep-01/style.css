@@ -229,6 +229,20 @@ th { background: #f3f4f6; font-weight: 600; }
 .sl-rpg-mini { font-size: 0.88rem; line-height: 1.6; margin: 0; }
 @media (max-width: 640px) { .sl-rpg-grid { grid-template-columns: 1fr; } }
 
+/* Illustrated Hero Slides & Chinese/World Timeline */
+.sl-hero-wrap { position: relative; border-radius: 8px; overflow: hidden; background: #0b1120; }
+.sl-hero-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+.sl-hero-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; font-size: 0.86rem; }
+.sl-hero-labels span { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); padding: 6px 10px; border-radius: 6px; color: #f1f5f9; }
+@media (max-width: 640px) { .sl-hero-labels { grid-template-columns: 1fr; } }
+.sl-timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+@media (max-width: 760px) { .sl-timeline { grid-template-columns: 1fr; } }
+.tl-item { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 10px; font-size: 0.84rem; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; }
+.tl-item.tl-hot { background: rgba(239,68,68,0.18); border-color: rgba(248,113,113,0.45); }
+.tl-yr { font-size: 12px; font-weight: 700; color: #93c5fd; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 4px; }
+.tl-hot .tl-yr { color: #fca5a5; }
+.tl-cn { font-size: 12px; color: #fde68a; background: rgba(15,23,42,0.4); padding: 5px 6px; border-radius: 5px; margin-top: auto; }
+
 /* Deck Controls */
 .deck-controls {
   display: flex;
