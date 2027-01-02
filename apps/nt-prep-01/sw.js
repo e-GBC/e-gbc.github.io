@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nt-prep-01-v7';
+const CACHE_NAME = 'nt-prep-01-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -28,6 +28,22 @@ const ASSETS = [
   './img/v2/l1_p9_3_rumor.jpg',
   './img/v2/l1_p9_4_riot.jpg',
   './img/v2/l1_p9_5_crackdown.jpg',
+  './img/v2/l2_p10_2_rabbi.jpg',
+  './img/v2/l2_p10_3_parting.jpg',
+  './img/v2/l2_p10_temple_70ad.jpg',
+  './img/v2/l2_p11_key_to_nt.jpg',
+  './img/v2/l2_p1_emperor_vs_manger.jpg',
+  './img/v2/l2_p3_priest_robe_locked.jpg',
+  './img/v2/l2_p8_john_baptist.jpg',
+  './img/v2/l2_p8_samaritan.jpg',
+  './img/v2/l2_p9_1_shema.jpg',
+  './img/v2/l2_p9_2_temple_sac.jpg',
+  './img/v2/l2_p9_3_festivals.jpg',
+  './img/v2/l2_p9_4_synagogue.jpg',
+  './img/v2/l2_rpg_1_pharisee.jpg',
+  './img/v2/l2_rpg_2_sadducee.jpg',
+  './img/v2/l2_rpg_3_essene.jpg',
+  './img/v2/l2_rpg_4_zealot.jpg',
   './img/v2/map_1_alexander_card.jpg',
   './img/v2/map_2_divided_card.jpg',
   './img/v2/map_3_hasmonean_card.jpg',

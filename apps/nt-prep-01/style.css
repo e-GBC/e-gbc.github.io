@@ -283,6 +283,30 @@ th { background: #f3f4f6; font-weight: 600; }
 .sl-right-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 8px; height: 100%; }
 .sl-right-stack .sl-pcard img { height: 108px; }
 
+/* Lesson 2 Varied Layouts: RPG Portrait + Stat Bars & 2x2 Pillar Cards */
+.sl-rpg-v2 { display: grid; grid-template-columns: 31% 1fr; gap: 14px; border-radius: 12px; padding: 14px; color: #f8fafc; }
+.sl-rpg-v2.theme-blue { background: linear-gradient(135deg, #1e3a5f, #274c77); }
+.sl-rpg-v2.theme-purple { background: linear-gradient(135deg, #3b2653, #52366e); }
+.sl-rpg-v2.theme-teal { background: linear-gradient(135deg, #1b4348, #275e63); }
+.sl-rpg-v2.theme-red { background: linear-gradient(135deg, #5c2224, #7c2d2d); }
+@media (max-width: 700px) { .sl-rpg-v2 { grid-template-columns: 1fr; } }
+.sl-rpg-art { background: #f6f4ef; border-radius: 9px; padding: 8px; display: flex; flex-direction: column; gap: 8px; color: #2b323b; }
+.sl-rpg-art img { width: 100%; height: 220px; object-fit: contain; border-radius: 6px; background: #f6f4ef; display: block; }
+.sl-rpg-stats { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; }
+.st-row { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 6px; }
+.st-bar { height: 8px; background: #dcd8cf; border-radius: 99px; overflow: hidden; }
+.st-bar i { display: block; height: 100%; background: #4a5568; border-radius: 99px; }
+.theme-blue .st-bar i { background: #2b6cb0; }
+.theme-purple .st-bar i { background: #6b46c1; }
+.theme-teal .st-bar i { background: #2c7a7b; }
+.theme-red .st-bar i { background: #b83227; }
+.sl-rpg-info { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+
+.sl-pillar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 680px) { .sl-pillar-grid { grid-template-columns: 1fr; } }
+.sl-pillar { background: #faf9f6; border: 1px solid #d7d3cb; border-radius: 10px; padding: 10px; display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; color: #2c343d; }
+.sl-pillar img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; display: block; background: #efede8; }
+
 /* Deck Controls */
 .deck-controls {
   display: flex;
