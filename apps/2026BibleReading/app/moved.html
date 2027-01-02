@@ -31,7 +31,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: max(18px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+            padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
         }
 
         .card {
@@ -39,7 +39,7 @@
             max-width: 460px;
             background: #ffffff;
             border-radius: 20px;
-            padding: 22px 20px 20px;
+            padding: 22px 20px 22px;
             box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
             border: 1px solid #e2e8f0;
         }
@@ -68,14 +68,7 @@
             font-size: 17px;
             line-height: 1.6;
             color: #334155;
-            margin-bottom: 18px;
-        }
-
-        .actions {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .btn {
@@ -86,13 +79,13 @@
             min-height: 58px;
             padding: 12px 16px;
             border-radius: 14px;
-            font-size: 20px;
+            font-size: 21px;
             font-weight: 800;
             letter-spacing: 0.5px;
             text-decoration: none;
             text-align: center;
             cursor: pointer;
-            transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.2s ease;
+            transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.2s ease, box-shadow 0.2s ease;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -100,18 +93,72 @@
             transform: scale(0.985);
         }
 
-        .btn-safari {
+        .btn-copy {
             background: #1565c0;
             color: #ffffff;
             border: none;
             box-shadow: 0 4px 14px rgba(21, 101, 192, 0.28);
         }
 
-        .btn-line {
-            background: #06c755;
-            color: #ffffff;
-            border: none;
-            box-shadow: 0 4px 14px rgba(6, 199, 85, 0.28);
+        .btn-copy.copied {
+            background: #16803c;
+            box-shadow: 0 4px 14px rgba(22, 128, 60, 0.28);
+        }
+
+        @keyframes copyFlash {
+            0%, 100% {
+                box-shadow: 0 4px 14px rgba(21, 101, 192, 0.28);
+                transform: scale(1);
+            }
+            25%, 75% {
+                box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.55), 0 6px 20px rgba(21, 101, 192, 0.4);
+                transform: scale(1.025);
+            }
+        }
+
+        .btn-copy.flash {
+            animation: copyFlash 1.1s ease-in-out;
+        }
+
+        .copy-hint {
+            min-height: 24px;
+            margin-top: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #16803c;
+            text-align: center;
+        }
+
+        .copy-hint.warn {
+            color: #b45309;
+        }
+
+        .url-box {
+            margin-top: 6px;
+            margin-bottom: 16px;
+            padding: 11px 12px;
+            background: #f1f5f9;
+            border: 1.5px dashed #94a3b8;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .url-label {
+            display: block;
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 3px;
+        }
+
+        .url-text {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            word-break: break-all;
+            user-select: all;
+            -webkit-user-select: all;
         }
 
         .steps-box {
@@ -119,7 +166,7 @@
             border-radius: 14px;
             padding: 14px 14px;
             border: 1px solid #e2e8f0;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
         .steps-title {
@@ -160,15 +207,27 @@
             margin-top: 1px;
         }
 
-        .fallback-divider {
-            font-size: 14px;
+        .try-section {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 16px;
+        }
+
+        .try-title {
+            font-size: 15px;
+            font-weight: 700;
             color: #64748b;
             text-align: center;
             margin-bottom: 10px;
         }
 
-        .btn-copy {
-            min-height: 50px;
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-try-browser {
+            min-height: 52px;
             font-size: 18px;
             font-weight: 700;
             background: #ffffff;
@@ -176,50 +235,35 @@
             border: 2px solid #1565c0;
         }
 
-        .btn-copy.copied {
-            background: #16803c;
-            border-color: #16803c;
-            color: #ffffff;
+        .btn-try-line {
+            min-height: 52px;
+            font-size: 18px;
+            font-weight: 700;
+            background: #ffffff;
+            color: #059669;
+            border: 2px solid #06c755;
         }
 
-        .copy-hint {
-            min-height: 22px;
-            margin-top: 8px;
+        .is-hidden {
+            display: none !important;
+        }
+
+        .launch-hint {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            color: #92400e;
             font-size: 16px;
             font-weight: 700;
-            color: #16803c;
+            line-height: 1.5;
             text-align: center;
         }
 
-        .copy-hint.warn {
-            color: #b45309;
-        }
-
-        .url-box {
-            margin-top: 6px;
-            padding: 11px 12px;
-            background: #f1f5f9;
-            border: 1.5px dashed #94a3b8;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .url-label {
+        .launch-hint.show {
             display: block;
-            font-size: 13px;
-            color: #475569;
-            margin-bottom: 3px;
-        }
-
-        .url-text {
-            display: block;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 15px;
-            font-weight: 700;
-            color: #0f172a;
-            word-break: break-all;
-            user-select: all;
-            -webkit-user-select: all;
         }
     </style>
 </head>
@@ -229,69 +273,89 @@
         <div class="badge">懷恩堂 2027 讀經計畫</div>
         <h1>讀經 APP 搬家了</h1>
         <p class="lead">
-            2027 年的讀經 APP 換了新網址。這個舊圖示無法記住您的 LINE 綁定，請點下方按鈕開啟新版：
+            2027 年的讀經 APP 換了新網址。這個舊圖示打開後不會記住您的 LINE 綁定，請花一分鐘換成新圖示。
         </p>
 
-        <div class="actions">
-            <a id="open-browser-btn" class="btn btn-safari" href="x-safari-https://egbc-app.vercel.app/bible">
-                用 Safari 開啟新版讀經
-            </a>
-            <a id="open-line-btn" class="btn btn-line" href="https://liff.line.me/2011613179-9psdudWJ">
-                直接用 LINE 開啟
-            </a>
-        </div>
-
-        <div class="steps-box">
-            <div class="steps-title">換成新圖示步驟（只需一次）</div>
-            <ol class="steps">
-                <li>
-                    <span class="step-num">1</span>
-                    <span>點上方「用 <strong id="browser-name">Safari</strong> 開啟新版讀經」（或直接點「用 LINE 開啟」馬上讀經）。</span>
-                </li>
-                <li>
-                    <span class="step-num">2</span>
-                    <span>在 <strong id="browser-name-2">Safari</strong> 綁定 LINE，並照畫面「儲存網頁」說明重新加入主畫面。</span>
-                </li>
-                <li>
-                    <span class="step-num">3</span>
-                    <span>回到手機主畫面，把這個舊圖示刪掉。</span>
-                </li>
-            </ol>
-        </div>
-
-        <div class="fallback-divider">若上方按鈕無法開啟，請改用複製網址：</div>
         <button type="button" id="copy-btn" class="btn btn-copy">複製新網址</button>
         <div id="copy-hint" class="copy-hint" aria-live="polite"></div>
 
         <div class="url-box">
-            <span class="url-label">新網址（可長按複製或手動輸入）</span>
+            <span class="url-label">新網址（若無法複製，可長按或手動輸入）</span>
             <span id="new-url-text" class="url-text">https://egbc-app.vercel.app/bible</span>
         </div>
+
+        <div class="steps-box">
+            <div class="steps-title">換成新圖示步驟</div>
+            <ol class="steps">
+                <li>
+                    <span class="step-num">1</span>
+                    <span>按上面的「複製新網址」。</span>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <span>打開 <strong id="browser-name">Safari</strong>，在網址列貼上並前往。</span>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <span>照畫面「儲存網頁」的說明加到主畫面。</span>
+                </li>
+                <li>
+                    <span class="step-num">4</span>
+                    <span>回主畫面把這個舊圖示刪掉。</span>
+                </li>
+            </ol>
+        </div>
+
+        <section class="try-section" aria-label="其他開啟方式">
+            <div class="try-title">也可以試試直接開啟</div>
+            <div class="actions">
+                <a id="open-browser-btn" class="btn btn-try-browser is-hidden" href="x-safari-https://egbc-app.vercel.app/bible">
+                    用 Safari 開啟新版讀經
+                </a>
+                <a id="open-line-btn" class="btn btn-try-line" href="https://liff.line.me/2011613179-9psdudWJ">
+                    直接用 LINE 開啟
+                </a>
+            </div>
+            <div id="launch-hint" class="launch-hint" role="status" aria-live="polite"></div>
+        </section>
     </main>
 
     <script>
         (function () {
             var NEW_URL = "https://egbc-app.vercel.app/bible";
-            var CHROME_INTENT_URL =
-                "intent://egbc-app.vercel.app/bible#Intent;scheme=https;package=com.android.chrome;" +
+            var ANDROID_INTENT_URL =
+                "intent://egbc-app.vercel.app/bible#Intent;scheme=https;" +
                 "S.browser_fallback_url=" + encodeURIComponent(NEW_URL) + ";end";
 
-            var isAndroid = /\bAndroid\b/i.test(navigator.userAgent);
-            var browserLabel = isAndroid ? "Chrome" : "Safari";
+            var ua = navigator.userAgent || "";
+            var isAndroid = /\bAndroid\b/i.test(ua);
+            var isIOS = /iPhone|iPad|iPod/i.test(ua);
+            var iosMatch = ua.match(/OS (\d+)_/i);
+            var iosMajor = iosMatch ? parseInt(iosMatch[1], 10) : NaN;
 
+            var browserLabel = isAndroid ? "Chrome" : "Safari";
+            var browserEl = document.getElementById("browser-name");
+            if (browserEl) browserEl.textContent = browserLabel;
+
+            // 裝置分流：iOS 17+ 顯示 Safari 按鈕；Android 顯示預設瀏覽器 Intent 按鈕；iOS 16 以下或無法判斷則隱藏
             var openBrowserBtn = document.getElementById("open-browser-btn");
-            if (isAndroid && openBrowserBtn) {
-                openBrowserBtn.href = CHROME_INTENT_URL;
-                openBrowserBtn.textContent = "用 Chrome 開啟新版讀經";
+            if (openBrowserBtn) {
+                if (isAndroid) {
+                    openBrowserBtn.href = ANDROID_INTENT_URL;
+                    openBrowserBtn.textContent = "用瀏覽器開啟新版讀經";
+                    openBrowserBtn.classList.remove("is-hidden");
+                } else if (isIOS && !isNaN(iosMajor) && iosMajor >= 17) {
+                    openBrowserBtn.href = "x-safari-https://egbc-app.vercel.app/bible";
+                    openBrowserBtn.textContent = "用 Safari 開啟新版讀經";
+                    openBrowserBtn.classList.remove("is-hidden");
+                } else {
+                    openBrowserBtn.classList.add("is-hidden");
+                }
             }
 
-            var browserEl = document.getElementById("browser-name");
-            var browserEl2 = document.getElementById("browser-name-2");
-            if (browserEl) browserEl.textContent = browserLabel;
-            if (browserEl2) browserEl2.textContent = browserLabel;
-
-            var btn = document.getElementById("copy-btn");
-            var hint = document.getElementById("copy-hint");
+            // 複製新網址（保留現有 Clipboard API + execCommand 兩段式寫法）
+            var copyBtn = document.getElementById("copy-btn");
+            var copyHint = document.getElementById("copy-hint");
 
             function fallbackCopy(text) {
                 var ta = document.createElement("textarea");
@@ -311,18 +375,18 @@
             }
 
             function markCopied() {
-                btn.textContent = "已複製";
-                btn.classList.add("copied");
-                hint.classList.remove("warn");
-                hint.textContent = "已複製！請打開 " + browserLabel + " 貼上網址";
+                copyBtn.textContent = "已複製";
+                copyBtn.classList.add("copied");
+                copyHint.classList.remove("warn");
+                copyHint.textContent = "已複製！請打開 " + browserLabel + " 貼上網址";
             }
 
             function markManual() {
-                hint.classList.add("warn");
-                hint.textContent = "請長按下方網址複製，或手動輸入至 " + browserLabel;
+                copyHint.classList.add("warn");
+                copyHint.textContent = "請長按下方網址複製，或手動輸入至 " + browserLabel;
             }
 
-            btn.addEventListener("click", function () {
+            copyBtn.addEventListener("click", function () {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(NEW_URL).then(markCopied, function () {
                         if (fallbackCopy(NEW_URL)) markCopied();
@@ -333,6 +397,77 @@
                     else markManual();
                 }
             });
+
+            // 兩個「開啟」按鈕的「沒反應」偵測機制
+            var openLineBtn = document.getElementById("open-line-btn");
+            var launchHint = document.getElementById("launch-hint");
+            var pendingLaunch = false;
+            var leftDuringLaunch = false;
+            var launchTimer = null;
+
+            function showLaunchHint(msg) {
+                if (!launchHint) return;
+                launchHint.textContent = msg;
+                launchHint.classList.add("show");
+            }
+
+            function flashCopyButton() {
+                if (!copyBtn) return;
+                try {
+                    copyBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+                } catch (e) {
+                    copyBtn.scrollIntoView();
+                }
+                copyBtn.classList.remove("flash");
+                void copyBtn.offsetWidth;
+                copyBtn.classList.add("flash");
+            }
+
+            function clearLaunchTimer() {
+                if (launchTimer !== null) {
+                    clearTimeout(launchTimer);
+                    launchTimer = null;
+                }
+            }
+
+            function markLeftPage() {
+                if (!pendingLaunch) return;
+                leftDuringLaunch = true;
+                clearLaunchTimer();
+            }
+
+            function onLaunchClick() {
+                clearLaunchTimer();
+                pendingLaunch = true;
+                leftDuringLaunch = false;
+                if (launchHint) {
+                    launchHint.textContent = "";
+                    launchHint.classList.remove("show");
+                }
+                launchTimer = setTimeout(function () {
+                    launchTimer = null;
+                    if (pendingLaunch && !leftDuringLaunch && !document.hidden) {
+                        pendingLaunch = false;
+                        showLaunchHint("沒有反應嗎？請改按上面的「複製新網址」。");
+                        flashCopyButton();
+                    }
+                }, 2000);
+            }
+
+            if (openBrowserBtn) openBrowserBtn.addEventListener("click", onLaunchClick);
+            if (openLineBtn) openLineBtn.addEventListener("click", onLaunchClick);
+
+            document.addEventListener("visibilitychange", function () {
+                if (document.hidden) {
+                    markLeftPage();
+                } else if (leftDuringLaunch) {
+                    pendingLaunch = false;
+                    leftDuringLaunch = false;
+                    showLaunchHint("如果剛才沒有成功開啟，請改按「複製新網址」。");
+                }
+            });
+            window.addEventListener("pagehide", markLeftPage);
+            window.addEventListener("blur", markLeftPage);
 
             if ("serviceWorker" in navigator) {
                 window.addEventListener("load", function () {
